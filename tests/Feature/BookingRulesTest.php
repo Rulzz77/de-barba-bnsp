@@ -53,7 +53,7 @@ class BookingRulesTest extends TestCase
             ->post(route('bookings.store'), [
                 'service_ids' => [$service->id],
                 'barber_id' => $barber->id,
-                'schedule_at' => now()->addDay()->setTime(11, 0)->format('Y-m-d H:i'),
+                'schedule_at' => now()->addDay()->setTime(11, 0)->format('Y-m-d\\TH:i'),
             ]);
 
         $response->assertSessionHasErrors('barber_id');
@@ -71,7 +71,7 @@ class BookingRulesTest extends TestCase
             ->post(route('bookings.store'), [
                 'service_ids' => [$service->id],
                 'barber_id' => $barber->id,
-                'schedule_at' => now()->addDay()->setTime(20, 30)->format('Y-m-d H:i'),
+                'schedule_at' => now()->addDay()->setTime(20, 30)->format('Y-m-d\\TH:i'),
             ]);
 
         $response->assertSessionHasErrors('schedule_at');
@@ -123,7 +123,7 @@ class BookingRulesTest extends TestCase
             ->post(route('bookings.store'), [
                 'service_ids' => [$service->id],
                 'barber_id' => $barber->id,
-                'schedule_at' => now()->addDay()->setTime(11, 0)->format('Y-m-d H:i'),
+                'schedule_at' => now()->addDay()->setTime(11, 0)->format('Y-m-d\\TH:i'),
             ]);
 
         $response->assertSessionHasErrors('service_ids');
