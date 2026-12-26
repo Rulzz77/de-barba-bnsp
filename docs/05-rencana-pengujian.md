@@ -25,7 +25,7 @@
 | IT-15 | Integrasi | Riwayat booking pelanggan | Pelanggan hanya melihat booking miliknya. | BookingRulesTest |
 | IT-16 | Integrasi | Admin melompati urutan status | Perubahan status ditolak. | AdminReportTest |
 | IT-17 | Integrasi | Booking cancelled dibuka kembali | Perubahan ditolak. | AdminReportTest |
-| IT-18 | Integrasi | Laporan pendapatan | Hanya booking completed dihitung. | AdminReportTest |
+| IT-18 | Integrasi | Laporan pendapatan | Hanya booking completed dihitung. | AdminReportTest |\n| IT-19 | Integrasi | Format tanggal booking tidak sesuai / melebihi 16 karakter | Input ditolak dan tidak ada booking dibuat. | BookingRulesTest |
 
 ## 5.2 Menjalankan tes
 
