@@ -63,7 +63,7 @@ class BookingAvailabilityTest extends TestCase
         return $this->actingAs($customer)->post(route('bookings.store'), [
             'service_ids' => [$service->id],
             'barber_id' => $barber->id,
-            'schedule_at' => now()->addDay()->setTimeFromTimeString($time)->format('Y-m-d H:i'),
+            'schedule_at' => now()->addDay()->setTimeFromTimeString($time)->format('Y-m-d\\TH:i'),
         ]);
     }
 
