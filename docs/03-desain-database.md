@@ -144,3 +144,43 @@ erDiagram
 ## 3.6 Contoh SQL
 
 Query laporan yang dapat diuji pada MySQL tersedia di `database/sql/reporting_queries.sql`. Jalankan menggunakan database uji, simpan query dan hasilnya di `evidence/test-results/`. Jangan masukkan data pribadi pelanggan nyata ke bukti asesmen.
+
+## 3.7 Logical Record Structure (LRS)
+
+Representasi record logis dan foreign key:
+
+~~~text
+USERS
+  PK id
+  UK email
+      |
+      | 1 : N (user_id)
+      v
+BOOKINGS
+  PK id
+  FK user_id      -> USERS.id
+  FK barber_id    -> BARBERS.id
+  UK booking_code
+      |
+      | 1 : N (booking_id)
+      v
+BOOKING_DETAILS
+  PK id
+  FK booking_id   -> BOOKINGS.id
+  FK service_id   -> SERVICES.id
+  UK (booking_id, service_id)
+
+BARBERS
+  PK id
+      |
+      | 1 : N (barber_id)
+      +--------------------> BOOKINGS
+
+SERVICES
+  PK id
+      |
+      | 1 : N (service_id)
+      +--------------------> BOOKING_DETAILS
+~~~
+
+Satu pengguna dan satu barber dapat berelasi dengan banyak booking. Setiap booking memiliki satu atau lebih baris detail layanan, sedangkan satu layanan dapat muncul pada banyak detail booking. Tabel `booking_details` menjadi penghubung relasi many-to-many antara `bookings` dan `services`. Kolom harga dan durasi di tabel detail merupakan snapshot transaksi.
