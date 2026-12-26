@@ -48,7 +48,7 @@ class BookingController extends Controller
             'service_ids' => ['required', 'array', 'min:1'],
             'service_ids.*' => ['required', 'integer', 'distinct', 'exists:services,id'],
             'barber_id' => ['required', 'integer', 'exists:barbers,id'],
-            'schedule_at' => ['required', 'date', 'after:now'],
+            'schedule_at' => ['required', 'string', 'max:16', 'date_format:Y-m-d\\TH:i', 'after:now'],
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
