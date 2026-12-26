@@ -27,7 +27,7 @@ class BookingFlowTest extends TestCase
         $response = $this->actingAs($customer)->post(route('bookings.store'), [
             'service_ids' => [$service->id],
             'barber_id' => $barber->id,
-            'schedule_at' => now()->addDays(1)->setTime(11, 0)->format('Y-m-d H:i'),
+            'schedule_at' => now()->addDays(1)->setTime(11, 0)->format('Y-m-d\\TH:i'),
             'notes' => 'Potongan rapi.',
         ]);
 
@@ -66,7 +66,7 @@ class BookingFlowTest extends TestCase
         $response = $this->actingAs($customer)->from(route('bookings.create'))->post(route('bookings.store'), [
             'service_ids' => [$service->id],
             'barber_id' => $barber->id,
-            'schedule_at' => $start->copy()->addMinutes(15)->format('Y-m-d H:i'),
+            'schedule_at' => $start->copy()->addMinutes(15)->format('Y-m-d\\TH:i'),
         ]);
 
         $response->assertSessionHasErrors('schedule_at');
