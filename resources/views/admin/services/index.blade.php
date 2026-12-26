@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Kelola Layanan')
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4"><div><p class="text-gold small mb-1">DATA MASTER</p><h1 class="h3 mb-0">Layanan</h1></div><a class="btn btn-gold" href="{{ route('admin.services.create') }}">+ Tambah</a></div>
+<div class="panel p-3 p-md-4"><div class="table-responsive"><table class="table"><thead><tr><th>Nama</th><th>Harga</th><th>Durasi</th><th>Status</th><th></th></tr></thead><tbody>@forelse($services as $service)<tr><td><strong>{{ $service->name }}</strong><div class="muted small">{{ $service->description }}</div></td><td>Rp{{ number_format($service->price,0,',','.') }}</td><td>{{ $service->duration_minutes }} menit</td><td>{{ $service->is_active ? 'Aktif' : 'Nonaktif' }}</td><td><div class="d-flex gap-2"><a class="btn btn-sm btn-outline-gold" href="{{ route('admin.services.edit',$service) }}">Ubah</a><form method="POST" action="{{ route('admin.services.destroy',$service) }}" onsubmit="return confirm('Hapus layanan ini?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form></div></td></tr>@empty<tr><td colspan="5" class="muted text-center">Belum ada layanan.</td></tr>@endforelse</tbody></table></div>{{ $services->links() }}</div>
+@endsection

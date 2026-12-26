@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', 'Laporan')
+@section('content')
+<div class="mb-4"><p class="text-gold small mb-1">REKAPITULASI</p><h1 class="h3">Laporan Pendapatan</h1></div>
+<div class="panel p-3 p-md-4 mb-3"><form method="GET" class="row g-3 align-items-end"><div class="col-md-4"><label class="form-label">Dari tanggal</label><input class="form-control" type="date" name="start_date" value="{{ $filters['start_date'] ?? '' }}"></div><div class="col-md-4"><label class="form-label">Sampai tanggal</label><input class="form-control" type="date" name="end_date" value="{{ $filters['end_date'] ?? '' }}"></div><div class="col-md-4"><button class="btn btn-gold">Terapkan</button> <a class="btn btn-outline-gold" href="{{ route('admin.reports.index') }}">Reset</a></div></form></div>
+<div class="panel p-4 mb-3"><div class="muted">Total pendapatan transaksi selesai</div><div class="display-6 fw-bold text-gold">Rp{{ number_format($totalIncome,0,',','.') }}</div></div>
+<div class="panel p-3 p-md-4"><div class="table-responsive"><table class="table"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Barber</th><th>Tanggal</th><th>Nilai</th></tr></thead><tbody>@forelse($bookings as $booking)<tr><td>{{ $booking->booking_code }}</td><td>{{ $booking->customer->name }}</td><td>{{ $booking->barber->name }}</td><td>{{ $booking->schedule_at->format('d/m/Y') }}</td><td>Rp{{ number_format($booking->total_price,0,',','.') }}</td></tr>@empty<tr><td colspan="5" class="muted text-center">Belum ada transaksi selesai pada periode ini.</td></tr>@endforelse</tbody></table></div>{{ $bookings->links() }}</div>
+@endsection
