@@ -2,7 +2,7 @@ name: Laravel tests
 
 on:
   push:
-    branches: [main, bnsp-assessment-hardening]
+    branches: [main]
   pull_request:
     branches: [main]
 
