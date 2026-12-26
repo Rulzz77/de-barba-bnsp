@@ -58,7 +58,7 @@ composer validate --no-check-publish --no-check-lock
 vendor/bin/pint --test
 ~~~
 
-Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan semua tes. Pengujian SQLite CI tidak menggantikan uji manual di MySQL/Laragon. Jalankan migrasi dan tes kembali menggunakan konfigurasi MySQL lokal sebelum asesmen.\n\n**Catatan dependency sementara:** konfigurasi Composer saat ini memberi pengecualian terbatas untuk dua advisory Carbon yang memblokir versi stabil terbaru yang tersedia saat pengerjaan. Advisory tersebut tetap dapat dilihat pada audit; pengecualian harus dihapus setelah Carbon 3.17.0 atau versi perbaikan berikutnya tersedia, lalu jalankan `composer update nesbot/carbon` dan `composer audit`.
+Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi. Jalankan migrasi dan tes kembali menggunakan database lokal sebelum asesmen.\n\n**Catatan dependency sementara:** konfigurasi Composer saat ini memberi pengecualian terbatas untuk dua advisory Carbon yang memblokir versi stabil terbaru yang tersedia saat pengerjaan. Advisory tersebut tetap dapat dilihat pada audit; pengecualian harus dihapus setelah Carbon 3.17.0 atau versi perbaikan berikutnya tersedia, lalu jalankan `composer update nesbot/carbon` dan `composer audit`.
 
 ## Peta dokumen
 
