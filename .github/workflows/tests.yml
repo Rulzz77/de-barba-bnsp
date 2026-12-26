@@ -1,0 +1,34 @@
+name: Laravel tests
+
+on:
+  push:
+    branches: [main, bnsp-assessment-hardening]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: ctype, curl, dom, fileinfo, mbstring, pdo_sqlite, tokenizer, xml
+          coverage: none
+
+      - name: Validate Composer configuration
+        run: composer validate --no-check-publish --no-check-lock
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run automated tests
+        run: php artisan test

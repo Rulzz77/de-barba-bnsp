@@ -6,14 +6,31 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Illuminate\Validation\Rule;
 
 class BookingManagementController extends Controller
 {
+    /**
+     * Status transitions are intentionally one-way. Reloading and locking the
+     * row inside the transaction prevents two admin requests from overwriting
+     * each other using a stale route-bound model.
+     */
+    private const ALLOWED_TRANSITIONS = [
+        'pending' => ['confirmed', 'cancelled'],
+        'confirmed' => ['in_progress', 'cancelled'],
+        'in_progress' => ['completed'],
+        'completed' => [],
+        'cancelled' => [],
+    ];
+
     public function index(Request $request): View
     {
-        $filters = $request->validate(['status' => ['nullable', Rule::in(Booking::STATUSES)]]);
+        $filters = $request->validate([
+            'status' => ['nullable', Rule::in(Booking::STATUSES)],
+        ]);
+
         $bookings = Booking::query()
             ->with(['customer', 'barber', 'services'])
             ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
@@ -26,20 +43,32 @@ class BookingManagementController extends Controller
 
     public function updateStatus(Request $request, Booking $booking): RedirectResponse
     {
-        $data = $request->validate(['status' => ['required', Rule::in(Booking::STATUSES)]]);
-        $allowed = [
-            'pending' => ['confirmed', 'cancelled'],
-            'confirmed' => ['in_progress', 'cancelled'],
-            'in_progress' => ['completed'],
-            'completed' => [],
-            'cancelled' => [],
-        ];
+        $data = $request->validate([
+            'status' => ['required', Rule::in(Booking::STATUSES)],
+        ]);
 
-        if (!in_array($data['status'], $allowed[$booking->status] ?? [], true)) {
-            return back()->with('error', 'Perubahan status tersebut tidak diizinkan.');
+        $updated = DB::transaction(function () use ($booking, $data): bool {
+            $lockedBooking = Booking::query()
+                ->whereKey($booking->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $allowedStatuses = self::ALLOWED_TRANSITIONS[$lockedBooking->status] ?? [];
+
+            if (!in_array($data['status'], $allowedStatuses, true)) {
+                return false;
+            }
+
+            $lockedBooking->status = $data['status'];
+            $lockedBooking->save();
+
+            return true;
+        });
+
+        if (!$updated) {
+            return back()->with('error', 'Perubahan status tidak diizinkan. Muat ulang daftar booking dan ikuti urutan proses.');
         }
 
-        $booking->update(['status' => $data['status']]);
         return back()->with('success', 'Status booking berhasil diperbarui.');
     }
 }

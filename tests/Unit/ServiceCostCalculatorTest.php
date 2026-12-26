@@ -20,15 +20,27 @@ class ServiceCostCalculatorTest extends TestCase
         self::assertSame(50, $calculator->duration($services));
     }
 
-    public function test_it_rejects_empty_service_selection(): void
+    public function test_it_rejects_empty_service_selection_for_price(): void
     {
         $this->expectException(InvalidArgumentException::class);
         (new ServiceCostCalculator())->total([]);
+    }
+
+    public function test_it_rejects_empty_service_selection_for_duration(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new ServiceCostCalculator())->duration([]);
     }
 
     public function test_it_rejects_negative_service_prices(): void
     {
         $this->expectException(InvalidArgumentException::class);
         (new ServiceCostCalculator())->total([(object) ['price' => -1]]);
+    }
+
+    public function test_it_rejects_zero_or_negative_service_duration(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new ServiceCostCalculator())->duration([(object) ['duration_minutes' => 0]]);
     }
 }
