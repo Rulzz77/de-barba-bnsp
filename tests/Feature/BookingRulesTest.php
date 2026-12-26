@@ -129,4 +129,22 @@ class BookingRulesTest extends TestCase
         $response->assertSessionHasErrors('service_ids');
         $this->assertDatabaseCount('bookings', 0);
     }
+
+    public function test_customer_cannot_submit_a_malformed_or_overlong_booking_date(): void
+    {
+        $customer = $this->customer();
+        $barber = $this->barber();
+        $service = $this->service();
+
+        $response = $this->actingAs($customer)
+            ->from(route('bookings.create'))
+            ->post(route('bookings.store'), [
+                'service_ids' => [$service->id],
+                'barber_id' => $barber->id,
+                'schedule_at' => '2027-12-27T11:00:extra-user-controlled-text',
+            ]);
+
+        $response->assertSessionHasErrors('schedule_at');
+        $this->assertDatabaseCount('bookings', 0);
+    }
 }
