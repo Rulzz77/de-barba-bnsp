@@ -88,7 +88,7 @@ class AdminReportTest extends TestCase
             ->assertSee('DB-DONE0001')
             ->assertDontSee('DB-PENDING1');
 
-        $this->assertSame(50000, Booking::query()->where('status', 'completed')->sum('total_price'));
+        $this->assertSame(50000, (int) Booking::query()->where('status', 'completed')->sum('total_price'));
         $this->assertSame('completed', $completed->fresh()->status);
     }
 
