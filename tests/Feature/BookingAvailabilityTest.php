@@ -13,6 +13,12 @@ class BookingAvailabilityTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->travelTo(now()->startOfDay());
+    }
+
     private function customer(): User
     {
         return User::create([
