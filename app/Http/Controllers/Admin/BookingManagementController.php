@@ -14,8 +14,8 @@ class BookingManagementController extends Controller
 {
     /**
      * Status transitions are intentionally one-way. Reloading and locking the
-     * row inside the transaction prevents two admin requests from overwriting
-     * each other using a stale route-bound model.
+     * row inside the transaction prevents concurrent admin requests from
+     * overwriting a status using a stale route-bound model.
      */
     private const ALLOWED_TRANSITIONS = [
         'pending' => ['confirmed', 'cancelled'],
@@ -63,7 +63,7 @@ class BookingManagementController extends Controller
             $lockedBooking->save();
 
             return true;
-        });
+        }, 3);
 
         if (!$updated) {
             return back()->with('error', 'Perubahan status tidak diizinkan. Muat ulang daftar booking dan ikuti urutan proses.');

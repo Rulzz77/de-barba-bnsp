@@ -52,13 +52,12 @@ class BookingController extends Controller
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $scheduleAt = CarbonImmutable::parse($data['schedule_at']);
+        $scheduleAt = CarbonImmutable::createFromFormat('!Y-m-d\\TH:i', $data['schedule_at'], config('app.timezone'));
 
         $booking = DB::transaction(function () use ($request, $data, $scheduleAt): Booking {
             /*
              * Lock barber first so simultaneous booking requests for the same
-             * barber are serialized. Recheck active state after acquiring lock:
-             * an admin may have deactivated the barber after form validation.
+             * barber are serialized. Recheck active state after acquiring lock.
              */
             $barber = Barber::query()
                 ->whereKey($data['barber_id'])
@@ -72,12 +71,14 @@ class BookingController extends Controller
             }
 
             /*
-             * Lock selected services as well. The transaction must use one
-             * consistent snapshot of service availability, price, and duration.
+             * Lock service rows in a stable primary-key order. This keeps the
+             * lock acquisition order consistent when customers select several
+             * services in different combinations.
              */
             $services = Service::query()
                 ->whereIn('id', $data['service_ids'])
                 ->where('is_active', true)
+                ->orderBy('id')
                 ->lockForUpdate()
                 ->get();
 
@@ -121,7 +122,7 @@ class BookingController extends Controller
             }
 
             return $booking;
-        });
+        }, 3);
 
         return redirect()
             ->route('bookings.index')
