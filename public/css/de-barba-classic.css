@@ -398,3 +398,72 @@ a:hover { color: var(--db-gold-bright); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Finishing details for the current BNSP landing composition. */
+h1, h2, h3, h4, h5, h6,
+.brand-name, .metric-value, .page-title, .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.hero-overline, .hero-overline-line { color: var(--db-gold) !important; }
+.hero-overline-line { background: var(--db-gold) !important; }
+.hero-title { font-family: 'Plus Jakarta Sans', sans-serif !important; color: var(--db-text) !important; font-weight: 900 !important; letter-spacing: -.055em !important; }
+.hero-title em { color: var(--db-gold) !important; }
+.hero-assurance { color: var(--db-muted) !important; }
+.hero-assurance i { color: var(--db-gold) !important; }
+.hero-visual {
+    position: relative;
+    min-height: 470px;
+    overflow: hidden;
+    border: 1px solid rgba(138,104,78,.22) !important;
+    border-radius: 26px !important;
+    background: #E4D5C3 !important;
+    box-shadow: 0 18px 42px rgba(78,53,35,.14);
+}
+.hero-visual img { width: 100%; height: 100%; min-height: 470px; object-fit: cover; display: block; filter: none !important; }
+.hero-photo-overlay { background: linear-gradient(180deg,rgba(32,23,17,.02) 15%,rgba(32,23,17,.55) 100%) !important; }
+.hero-visual:after { border-color: rgba(255,252,247,.22) !important; }
+.hero-image-label { color: #fff !important; }
+.hero-image-label strong { color: #fff !important; }
+.hero-image-label > span:last-child, .image-label-index, .hero-vertical-mark { color: rgba(255,255,255,.78) !important; }
+.hero-bottomline { color: var(--db-muted) !important; border-color: var(--db-line) !important; }
+.hero-bottomline i { color: var(--db-gold) !important; }
+.studio-promise {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    margin: 22px 0 8px;
+    padding: 22px 26px;
+    background: #FFFCF7;
+    border: 1px solid var(--db-line);
+    border-radius: 18px;
+    box-shadow: var(--db-shadow);
+}
+.promise-item { display: flex; align-items: flex-start; gap: 13px; padding: 4px 18px; }
+.promise-item + .promise-item { border-left: 1px solid var(--db-line) !important; }
+.promise-index { color: var(--db-gold) !important; font-size: 13px; font-weight: 900; }
+.promise-item strong { display: block; color: var(--db-text) !important; font-size: 13px; }
+.promise-item span:last-child { display: block; margin-top: 4px; color: var(--db-muted) !important; font-size: 11px; line-height: 1.6; }
+.service-card-top { color: var(--db-muted) !important; }
+.service-index { color: var(--db-gold) !important; }
+.barber-number { color: var(--db-gold) !important; }
+.barber-profile h3 { color: var(--db-text) !important; }
+.barber-arrow { color: var(--db-gold) !important; }
+.appointment-banner { border-radius: 24px !important; padding: clamp(26px,4vw,48px) !important; }
+.auth-aside .eyebrow { color: #EBD8C5 !important; }
+.auth-aside .brand-mark { background: rgba(255,252,247,.16) !important; border-color: rgba(255,252,247,.3) !important; }
+.admin-date { color: var(--db-muted) !important; }
+.admin-date i { color: var(--db-gold) !important; }
+.dashboard-highlight-copy strong span { color: var(--db-muted) !important; }
+.metric-top span { color: var(--db-muted) !important; }
+.metric-icon { border: 1px solid var(--db-line) !important; }
+.booking-summary, .booking-summary-total { color: var(--db-text) !important; }
+.booking-summary-note { color: var(--db-muted) !important; }
+.booking-summary-foot { color: var(--db-gold) !important; }
+.empty-state { color: var(--db-text) !important; background: #FFFCF7 !important; border: 1px dashed #DCCDBB !important; border-radius: 18px; }
+.empty-icon { color: var(--db-gold) !important; background: #F1E6D7 !important; }
+@media (max-width: 767.98px) {
+    .studio-promise { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+    .promise-item { padding: 8px 4px; }
+    .promise-item + .promise-item { border-left: 0 !important; border-top: 1px solid var(--db-line); padding-top: 16px; }
+    .hero-visual, .hero-visual img { min-height: 320px; }
+}
