@@ -1,11 +1,45 @@
 @extends('layouts.app')
 @section('title', 'Kelola Booking')
 @section('content')
-<div class="mb-4"><p class="text-gold small mb-1">TRANSAKSI</p><h1 class="h3">Kelola Booking</h1></div>
-<div class="panel p-3 p-md-4"><form method="GET" class="row g-2 mb-3"><div class="col-md-4"><select class="form-select" name="status"><option value="">Semua status</option>@foreach(\App\Models\Booking::STATUSES as $status)<option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ str_replace('_',' ',ucfirst($status)) }}</option>@endforeach</select></div><div class="col-auto"><button class="btn btn-outline-gold">Filter</button></div></form>
-<div class="table-responsive"><table class="table"><thead><tr><th>Kode & Pelanggan</th><th>Jadwal</th><th>Barber</th><th>Layanan</th><th>Total</th><th>Status</th><th>Ubah Status</th></tr></thead><tbody>
-@forelse($bookings as $booking)<tr><td><strong>{{ $booking->booking_code }}</strong><small class="d-block muted">{{ $booking->customer->name }}</small></td><td>{{ $booking->schedule_at->format('d/m/Y H:i') }}</td><td>{{ $booking->barber->name }}</td><td>{{ $booking->services->pluck('name')->join(', ') }}</td><td>Rp{{ number_format($booking->total_price,0,',','.') }}</td><td><span class="badge badge-soft">{{ str_replace('_',' ',ucfirst($booking->status)) }}</span></td><td>
-@php($next = ['pending'=>['confirmed'=>'Konfirmasi','cancelled'=>'Batalkan'],'confirmed'=>['in_progress'=>'Mulai'],'in_progress'=>['completed'=>'Selesaikan']][$booking->status] ?? [])
-@if($next)<div class="d-flex gap-1 flex-wrap">@foreach($next as $status => $label)<form method="POST" action="{{ route('admin.bookings.status',$booking) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="{{ $status }}"><button class="btn btn-sm {{ $status === 'cancelled' ? 'btn-outline-danger' : 'btn-gold' }}">{{ $label }}</button></form>@endforeach</div>@else<span class="muted small">Selesai</span>@endif
-</td></tr>@empty<tr><td colspan="7" class="muted text-center">Belum ada booking.</td></tr>@endforelse</tbody></table></div>{{ $bookings->links() }}</div>
+<div class="page-heading">
+    <div><span class="eyebrow">Operasional</span><h1 class="page-title">Kelola booking.</h1><p class="page-subtitle">Tinjau reservasi pelanggan dan perbarui status sesuai tahapan layanan.</p></div>
+</div>
+<div class="surface surface-pad">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div><h2 class="section-title">Daftar reservasi</h2><span class="section-note">Perubahan status mengikuti urutan proses booking.</span></div>
+        <form method="GET" class="d-flex gap-2 align-items-center">
+            <select class="form-select" name="status" aria-label="Filter status" style="min-width:175px"><option value="">Semua status</option>@foreach(\App\Models\Booking::STATUSES as $status)<option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ str_replace('_', ' ', ucfirst($status)) }}</option>@endforeach</select>
+            <button class="btn btn-quiet" type="submit"><i class="bi bi-funnel me-1"></i>Filter</button>
+        </form>
+    </div>
+    @if($bookings->count())
+        <div class="table-shell"><div class="table-responsive"><table class="table">
+            <thead><tr><th>Kode / Pelanggan</th><th>Jadwal</th><th>Barber</th><th>Layanan</th><th>Total</th><th>Status</th><th>Tindakan</th></tr></thead>
+            <tbody>
+            @foreach($bookings as $booking)
+                @php($statusMeta = ['pending' => ['Menunggu', 'status-warning'], 'confirmed' => ['Dikonfirmasi', 'status-info'], 'in_progress' => ['Berlangsung', 'status-live'], 'completed' => ['Selesai', 'status-success'], 'cancelled' => ['Dibatalkan', 'status-muted']])
+                @php($next = ['pending' => ['confirmed' => 'Konfirmasi', 'cancelled' => 'Batalkan'], 'confirmed' => ['in_progress' => 'Mulai layanan'], 'in_progress' => ['completed' => 'Selesaikan']][$booking->status] ?? [])
+                <tr>
+                    <td><span class="cell-primary">{{ $booking->booking_code }}</span><span class="cell-secondary">{{ $booking->customer->name }}</span></td>
+                    <td><span class="cell-primary">{{ $booking->schedule_at->format('d/m/Y') }}</span><span class="cell-secondary">{{ $booking->schedule_at->format('H:i') }} WIB</span></td>
+                    <td>{{ $booking->barber->name }}</td>
+                    <td>{{ $booking->services->pluck('name')->join(', ') }}</td>
+                    <td class="text-gold fw-bold">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td>
+                    <td><span class="status-pill {{ $statusMeta[$booking->status][1] ?? 'status-muted' }}">{{ $statusMeta[$booking->status][0] ?? ucfirst($booking->status) }}</span></td>
+                    <td>
+                        @if($next)
+                            <div class="d-flex flex-wrap gap-1">@foreach($next as $status => $label)<form method="POST" action="{{ route('admin.bookings.status', $booking) }}" onsubmit="return confirm('Ubah status booking menjadi {{ $label }}?')">@csrf @method('PATCH')<input type="hidden" name="status" value="{{ $status }}"><button class="btn btn-sm {{ $status === 'cancelled' ? 'btn-danger-soft' : 'btn-brand' }}" type="submit">{{ $label }}</button></form>@endforeach</div>
+                        @else
+                            <span class="muted small">Tidak ada tindakan</span>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table></div></div>
+        {{ $bookings->links() }}
+    @else
+        <div class="empty-state"><div class="empty-icon"><i class="bi bi-calendar-x"></i></div><h3>Tidak ada booking ditemukan</h3><p>Belum ada reservasi untuk filter yang dipilih.</p><a class="btn btn-quiet" href="{{ route('admin.bookings.index') }}">Reset filter</a></div>
+    @endif
+</div>
 @endsection

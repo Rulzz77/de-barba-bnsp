@@ -3,59 +3,82 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e0f">
+    <meta name="description" content="De Barba — sistem informasi booking barbershop.">
     <title>@yield('title', 'De Barba') · De Barba</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root{--gold:#ffb400;--ink:#111315;--panel:#1b1e21;--muted:#a9adb2;--line:#30353a}
-        body{font-family:Poppins,sans-serif;background:var(--ink);color:#f7f7f7;min-height:100vh}
-        .navbar{background:#17191c;border-bottom:1px solid var(--line)}
-        .navbar-brand,.brand{font-weight:700;letter-spacing:.08em;color:var(--gold)!important}
-        .nav-link{color:#d8dadd!important}.nav-link:hover{color:var(--gold)!important}
-        .container-main{max-width:1180px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
-        .muted{color:var(--muted)}.text-gold{color:var(--gold)!important}
-        .btn-gold{background:var(--gold);border-color:var(--gold);color:#171717;font-weight:600}.btn-gold:hover{background:#e5a200;border-color:#e5a200;color:#111}
-        .btn-outline-gold{border-color:var(--gold);color:var(--gold)}.btn-outline-gold:hover{background:var(--gold);color:#111}
-        .form-control,.form-select{background:#121416;border-color:#3a4046;color:#fff}.form-control:focus,.form-select:focus{background:#121416;color:#fff;border-color:var(--gold);box-shadow:0 0 0 .2rem #ffb40022}
-        .form-control::placeholder{color:#7d858d}.table{--bs-table-bg:transparent;--bs-table-color:#eee;--bs-table-border-color:var(--line);vertical-align:middle}
-        .table thead th{color:var(--gold);font-weight:600}.badge-soft{background:#ffb40020;color:var(--gold);border:1px solid #ffb40055}
-        a{color:var(--gold);text-decoration:none}a:hover{color:#ffd36b}.alert{border-radius:12px}
-        .metric{font-size:1.8rem;font-weight:700}.hero{padding:5rem 0 4rem;background:radial-gradient(ellipse at top right,#ffb40017,transparent 48%)}
-        .pagination .page-link{background:#191c1f;border-color:var(--line);color:var(--gold)}.pagination .active>.page-link{background:var(--gold);border-color:var(--gold);color:#111}
-        footer{border-top:1px solid var(--line);color:var(--muted)}
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('css/de-barba-bnsp.css') }}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container container-main">
-        <a class="navbar-brand" href="{{ route('home') }}">DE BARBA</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+    <div class="container navbar-inner" style="max-width:1240px">
+        <a class="brand-lockup" href="{{ route('home') }}" aria-label="De Barba — Beranda">
+            <span class="brand-mark">DB</span>
+            <span><span class="brand-name">DE BARBA</span><span class="brand-caption">BARBERSHOP STUDIO</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi">
+            <span class="navbar-toggler-icon"></span>
+        </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                <a class="nav-link" href="{{ route('home') }}">Beranda</a>
+            <div class="navbar-nav nav-main ms-auto align-items-lg-center">
+                <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a>
                 @auth
-                    <a class="nav-link" href="{{ route('bookings.index') }}">Booking Saya</a>
-                    @if(auth()->user()->isAdmin())
-                        <a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a>
+                    @if(!auth()->user()->isAdmin())
+                        <a class="nav-link {{ request()->routeIs('bookings.*') ? 'active' : '' }}" href="{{ route('bookings.index') }}">Booking Saya</a>
+                        <a class="btn btn-sm btn-brand ms-lg-2" href="{{ route('bookings.create') }}"><i class="bi bi-plus-lg me-1"></i>Booking Baru</a>
+                    @else
+                        <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Panel Admin</a>
                     @endif
-                    <form method="POST" action="{{ route('logout') }}" class="ms-lg-2">@csrf<button class="btn btn-sm btn-outline-gold">Keluar</button></form>
+                    <span class="nav-user ms-lg-3"><span class="nav-user-icon"><i class="bi bi-person"></i></span>{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="ms-lg-1">@csrf<button class="btn btn-sm btn-quiet" type="submit">Keluar</button></form>
                 @else
-                    <a class="nav-link" href="{{ route('login') }}">Masuk</a>
-                    <a class="btn btn-sm btn-gold ms-lg-2" href="{{ route('register') }}">Daftar</a>
+                    <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Masuk</a>
+                    <a class="btn btn-sm btn-brand ms-lg-2" href="{{ route('register') }}">Buat Akun <i class="bi bi-arrow-up-right ms-1"></i></a>
                 @endauth
             </div>
         </div>
     </div>
 </nav>
-<main class="container container-main py-4">
-    @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
-    @if(session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
-    @if($errors->any())<div class="alert alert-danger"><strong>Periksa kembali data:</strong><ul class="mb-0 mt-2">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+
+@auth
+    @if(auth()->user()->isAdmin())
+        <div class="admin-nav">
+            <div class="container admin-nav-inner" style="max-width:1240px">
+                <span class="admin-nav-label">ADMIN</span>
+                <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><i class="bi bi-grid-1x2"></i> Ringkasan</a>
+                <a class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}" href="{{ route('admin.bookings.index') }}"><i class="bi bi-calendar2-check"></i> Booking</a>
+                <a class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}" href="{{ route('admin.services.index') }}"><i class="bi bi-scissors"></i> Layanan</a>
+                <a class="{{ request()->routeIs('admin.barbers.*') ? 'active' : '' }}" href="{{ route('admin.barbers.index') }}"><i class="bi bi-person-badge"></i> Barber</a>
+                <a class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}"><i class="bi bi-graph-up-arrow"></i> Laporan</a>
+            </div>
+        </div>
+    @endif
+@endauth
+
+<main class="app-main">
+    @if(session('success'))
+        <div class="alert alert-success d-flex align-items-center gap-2 mb-4" role="status"><i class="bi bi-check-circle-fill"></i><span>{{ session('success') }}</span></div>
+    @endif
+    @if(session('error'))
+        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert"><i class="bi bi-exclamation-circle-fill"></i><span>{{ session('error') }}</span></div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger mb-4" role="alert">
+            <div class="fw-bold mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i>Periksa kembali data yang dimasukkan.</div>
+            <ul class="mb-0 ps-4">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+        </div>
+    @endif
     @yield('content')
 </main>
-<footer class="mt-5 py-4"><div class="container container-main d-flex justify-content-between flex-wrap gap-2"><span>© {{ date('Y') }} De Barba</span><span class="small">Sistem Informasi Booking Barbershop · Proyek Asesmen</span></div></footer>
+
+<footer class="app-footer">
+    <div class="footer-inner">
+        <span><span class="footer-brand">DE BARBA</span> <span class="mx-1">·</span> Sistem Informasi Booking Barbershop</span>
+        <span>© {{ date('Y') }} De Barba. Dibuat untuk pengalaman reservasi yang lebih rapi.</span>
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -1,8 +1,37 @@
 @extends('layouts.app')
 @section('title', 'Booking Saya')
 @section('content')
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><p class="text-gold small mb-1">RIWAYAT RESERVASI</p><h1 class="h3 mb-0">Booking Saya</h1></div><a href="{{ route('bookings.create') }}" class="btn btn-gold">+ Booking Baru</a></div>
-<div class="panel p-3 p-md-4"><div class="table-responsive"><table class="table"><thead><tr><th>Kode</th><th>Jadwal</th><th>Barber</th><th>Total</th><th>Status</th></tr></thead><tbody>
-@forelse($bookings as $booking)<tr><td class="fw-semibold">{{ $booking->booking_code }}</td><td>{{ $booking->schedule_at->format('d/m/Y H:i') }}</td><td>{{ $booking->barber->name }}</td><td>Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td><td><span class="badge badge-soft">{{ str_replace('_', ' ', ucfirst($booking->status)) }}</span></td></tr>@empty<tr><td colspan="5" class="text-center muted py-4">Belum ada booking.</td></tr>@endforelse
-</tbody></table></div>{{ $bookings->links() }}</div>
+<div class="page-heading">
+    <div><span class="eyebrow">Area pelanggan</span><h1 class="page-title">Booking saya.</h1><p class="page-subtitle">Pantau jadwal kunjungan dan riwayat reservasi yang terhubung dengan akunmu.</p></div>
+    <a href="{{ route('bookings.create') }}" class="btn btn-brand btn-lg"><i class="bi bi-plus-lg me-2"></i>Booking Baru</a>
+</div>
+
+<div class="surface surface-pad">
+    <div class="section-heading mb-3"><div><h2 class="section-title">Riwayat reservasi</h2><span class="section-note">Daftar booking milik akun ini.</span></div><span class="small-kicker"><i class="bi bi-shield-check text-gold me-1"></i>Privat</span></div>
+    @if($bookings->count())
+        <div class="table-shell">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Kode Booking</th><th>Jadwal</th><th>Barber</th><th>Layanan</th><th>Total</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach($bookings as $booking)
+                        @php($statusMeta = ['pending' => ['Menunggu', 'status-warning'], 'confirmed' => ['Dikonfirmasi', 'status-info'], 'in_progress' => ['Sedang berlangsung', 'status-live'], 'completed' => ['Selesai', 'status-success'], 'cancelled' => ['Dibatalkan', 'status-muted']])
+                        <tr>
+                            <td><span class="cell-primary">{{ $booking->booking_code }}</span><span class="cell-secondary">{{ $booking->created_at->format('d M Y') }}</span></td>
+                            <td><span class="cell-primary">{{ $booking->schedule_at->format('d/m/Y') }}</span><span class="cell-secondary">{{ $booking->schedule_at->format('H:i') }} WIB</span></td>
+                            <td>{{ $booking->barber->name }}</td>
+                            <td>{{ $booking->services->pluck('name')->join(', ') }}</td>
+                            <td class="text-gold fw-bold">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td>
+                            <td><span class="status-pill {{ $statusMeta[$booking->status][1] ?? 'status-muted' }}">{{ $statusMeta[$booking->status][0] ?? ucfirst($booking->status) }}</span></td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {{ $bookings->links() }}
+    @else
+        <div class="empty-state"><div class="empty-icon"><i class="bi bi-calendar2-plus"></i></div><h3>Belum ada reservasi</h3><p>Booking pertamamu akan muncul di sini. Pilih layanan dan waktu yang paling nyaman.</p><a href="{{ route('bookings.create') }}" class="btn btn-brand">Buat Booking Pertama</a></div>
+    @endif
+</div>
 @endsection
