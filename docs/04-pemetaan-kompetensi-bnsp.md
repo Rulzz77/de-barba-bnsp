@@ -19,7 +19,8 @@ Pemetaan berikut mengikuti daftar 10 unit yang dicatat dari lembar asesmen yang 
 
 - Rencana kebutuhan dan desain: `docs/01` sampai `docs/03`.
 - SQL: `database/sql/reporting_queries.sql`.
-- Hasil baseline CI awal: `evidence/test-results/github-actions-baseline-2026-12-26.md`.\n- Hasil CI SQLite + MySQL 8.4: `evidence/test-results/`.
+- Hasil baseline CI awal: `evidence/test-results/github-actions-baseline-2026-12-26.md`.
+- Hasil CI SQLite + MySQL 8.4: `evidence/test-results/`.
 - Jadwal barber, waktu istirahat, cuti, jam usaha, hari libur, filter booking, dan pembatalan mandiri memiliki skenario integrasi pada `tests/Feature/`.
 - Catatan debugging: `evidence/debugging/`.
 - Hasil profiling: `evidence/profiling/`.

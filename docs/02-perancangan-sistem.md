@@ -8,7 +8,7 @@ flowchart LR
     Admin([Admin])
     subgraph Sistem De Barba
       UC1((Registrasi / Login))
-      UC2((Lihat layanan dan barber))
+      UC2((Lihat layanan, barber, dan galeri))
       UC3((Buat booking))
       UC4((Lihat riwayat booking))
       UC5((Kelola layanan))
@@ -41,7 +41,7 @@ flowchart LR
 
 ## 2.2 Class Diagram
 
-Diagram berikut merangkum model, layanan aplikasi, dan relasi yang benar-benar digunakan pada kode.
+Diagram berikut merangkum model operasional, controller, dan service yang digunakan pada kode.
 
 ~~~mermaid
 classDiagram
@@ -60,6 +60,36 @@ classDiagram
       +phone
       +is_active
       +bookings()
+      +schedules()
+      +timeOffs()
+    }
+    class BarberSchedule {
+      +barber_id
+      +day_of_week
+      +start_time
+      +end_time
+      +break_start
+      +break_end
+      +is_day_off
+    }
+    class BarberTimeOff {
+      +barber_id
+      +off_date
+      +start_time
+      +end_time
+      +reason
+    }
+    class BarbershopSetting {
+      +setting_key
+      +open_time
+      +close_time
+      +closed_days
+      +current()
+      +lockCurrent()
+    }
+    class ShopClosure {
+      +closed_date
+      +reason
     }
     class Service {
       +id
@@ -93,28 +123,47 @@ classDiagram
       +duration(services) int
     }
     class BookingAvailabilityService {
+      +scheduleIssue(barber, start, duration) string|null
       +isAvailable(barberId, start, duration) bool
-      +isWithinOpeningHours(start, duration) bool
     }
     class BookingController {
       +index()
       +create()
       +store()
+      +cancel()
     }
     class BookingManagementController {
       +index()
       +updateStatus()
     }
+    class ShiftController {
+      +index()
+      +updateSchedule()
+      +storeTimeOff()
+      +destroyTimeOff()
+    }
+    class SettingsController {
+      +index()
+      +update()
+      +storeClosure()
+      +destroyClosure()
+    }
     User "1" --> "0..*" Booking : membuat
     Barber "1" --> "0..*" Booking : melayani
+    Barber "1" --> "0..7" BarberSchedule : jadwal mingguan
+    Barber "1" --> "0..*" BarberTimeOff : ketidakhadiran
     Booking "1" *-- "1..*" BookingDetail : memiliki
     Service "1" --> "0..*" BookingDetail : dipilih
     BookingController ..> ServiceCostCalculator : menghitung
     BookingController ..> BookingAvailabilityService : memeriksa
-    BookingManagementController ..> Booking : mengubah status
+    BookingController ..> BarbershopSetting : mengunci pengaturan
+    ShiftController ..> BarberSchedule : mengelola
+    ShiftController ..> BarberTimeOff : mengelola
+    SettingsController ..> BarbershopSetting : mengelola
+    SettingsController ..> ShopClosure : mengelola
 ~~~
 
-Catatan: `BookingDetail` adalah tabel pivot `booking_details` pada relasi many-to-many Eloquent, bukan model Eloquent terpisah.
+Catatan: `BookingDetail` adalah tabel pivot `booking_details` pada relasi many-to-many Eloquent, bukan model Eloquent terpisah. `BarbershopSetting` menggunakan satu baris dengan `setting_key = main`; kunci unik ini tidak bergantung pada nilai auto-increment.
 
 ## 2.3 Activity Diagram
 
@@ -211,9 +260,9 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> Pending
     Pending --> Confirmed: Admin konfirmasi
-    Pending --> Cancelled: Admin batalkan
+    Pending --> Cancelled: Admin atau pelanggan sesuai aturan
     Confirmed --> InProgress: Admin mulai layanan
-    Confirmed --> Cancelled: Admin batalkan
+    Confirmed --> Cancelled: Admin atau pelanggan sesuai aturan
     InProgress --> Completed: Admin selesaikan
     Completed --> [*]
     Cancelled --> [*]
@@ -227,16 +276,20 @@ Transisi bersifat satu arah. Status `completed` dan `cancelled` merupakan status
 |---|---|
 | `AuthController` | Registrasi, login, logout, dan pengalihan berdasarkan role. |
 | `EnsureUserIsAdmin` | Membatasi route admin untuk role admin. |
-| `BookingController` | Riwayat milik pelanggan, formulir, validasi, dan penyimpanan booking. |
-| `BookingManagementController` | Daftar booking admin dan transisi status. |
+| `BookingController` | Riwayat milik pelanggan, formulir, penyimpanan booking, dan pembatalan mandiri sebelum batas waktu. |
+| `BookingManagementController` | Pencarian/filter booking admin dan transisi status. |
+| `ShiftController` | Mengatur jam kerja, istirahat, hari libur, dan cuti barber. |
+| `SettingsController` | Mengatur jam usaha, hari tutup mingguan, dan tanggal libur khusus. |
 | `ServiceCostCalculator` | Menghitung total harga dan durasi serta menolak data tidak valid. |
-| `BookingAvailabilityService` | Memeriksa jam buka, waktu layanan, dan buffer antarbooking. |
+| `BookingAvailabilityService` | Memeriksa jam usaha, hari tutup, shift, istirahat, cuti, dan buffer antarbooking. |
 | `ReportController` | Menyaring booking selesai dan menghitung pendapatan. |
 
 ## 2.7 Asumsi bisnis
 
-- Jam operasional default 09.00–21.00 dan dapat diubah melalui konfigurasi aplikasi.
+- Jam operasional awal 09.00–21.00 dan satu record `barbershop_settings` dengan `setting_key = main` menyimpan perubahan dari panel admin.
 - Buffer default 10 menit ditambahkan setelah durasi layanan.
+- Hari tutup mingguan dan tanggal khusus memblokir seluruh slot pada tanggal tersebut.
+- Hari barber tanpa shift khusus mengikuti jam usaha; shift dapat menentukan jam kerja dan satu interval istirahat.
 - Booking dengan status `pending`, `confirmed`, dan `in_progress` memblokir slot waktu.
 - Booking `cancelled` dan `completed` tidak memblokir slot baru.
 - Pendapatan laporan hanya menghitung booking `completed`.

@@ -73,11 +73,10 @@ Tes otomatis menggunakan konfigurasi PHPUnit SQLite in-memory agar dapat dijalan
 php artisan test
 php artisan test --testsuite=Unit
 php artisan test --testsuite=Feature
-composer validate --no-check-publish --no-check-lock
-vendor/bin/pint --test app/Services/BookingAvailabilityService.php tests/Feature/BarberSchedulingTest.php
+composer validate --no-check-publish
 ~~~
 
-Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi.
+Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer dan lock file, memeriksa gaya file PHP yang berubah dengan Laravel Pint pada PR, lalu menjalankan tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi.
 
 ## Peta dokumen
 
