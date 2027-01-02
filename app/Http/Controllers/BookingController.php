@@ -52,7 +52,15 @@ class BookingController extends Controller
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $scheduleAt = CarbonImmutable::createFromFormat('!Y-m-d\\TH:i', $data['schedule_at'], config('app.timezone'));
+        $timezone = config('app.timezone');
+        $scheduleAt = CarbonImmutable::createFromFormat('!Y-m-d\\TH:i', $data['schedule_at'], $timezone);
+        $minimumNotice = (int) config('barbershop.minimum_notice_minutes', 30);
+
+        if ($scheduleAt->lt(now($timezone)->addMinutes($minimumNotice))) {
+            throw ValidationException::withMessages([
+                'schedule_at' => "Reservasi harus dibuat minimal {$minimumNotice} menit sebelum waktu kunjungan.",
+            ]);
+        }
 
         $booking = DB::transaction(function () use ($request, $data, $scheduleAt): Booking {
             /*
@@ -93,7 +101,7 @@ class BookingController extends Controller
 
             if (!$this->availability->isWithinOpeningHours($scheduleAt, $duration)) {
                 throw ValidationException::withMessages([
-                    'schedule_at' => 'Pilih waktu yang sesuai dengan jam operasional 09.00–21.00 WIB dan durasi layanan.',
+                    'schedule_at' => 'Pilih waktu yang sesuai dengan jam layanan dan durasi layanan.',
                 ]);
             }
 
@@ -114,12 +122,14 @@ class BookingController extends Controller
                 'notes' => $data['notes'] ?? null,
             ]);
 
-            foreach ($services as $service) {
-                $booking->services()->attach($service->id, [
+            $serviceSnapshots = $services->mapWithKeys(fn (Service $service): array => [
+                $service->id => [
                     'price' => $service->price,
                     'duration_minutes' => $service->duration_minutes,
-                ]);
-            }
+                ],
+            ])->all();
+
+            $booking->services()->attach($serviceSnapshots);
 
             return $booking;
         }, 3);
