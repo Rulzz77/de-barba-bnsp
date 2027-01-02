@@ -2,7 +2,7 @@
 @section('title', 'Buat Reservasi')
 @section('content')
 <div class="page-heading booking-page-heading">
-    <div><span class="eyebrow">YOUR NEXT VISIT</span><h1 class="page-title">Rencanakan kunjunganmu<span class="title-period">.</span></h1><p class="page-subtitle">Pilih layanan, barber, dan waktu. Total biaya serta durasi akan dihitung otomatis dari layanan yang dipilih.</p></div>
+    <div><span class="eyebrow">RESERVASI</span><h1 class="page-title">Buat reservasi</h1><p class="page-subtitle">Pilih layanan, barber, tanggal, dan waktu kunjungan. Total dan durasi akan dihitung otomatis.</p></div>
     <a class="btn btn-quiet" href="{{ route('bookings.index') }}"><i class="bi bi-clock-history me-2"></i>Riwayat Reservasi</a>
 </div>
 
@@ -15,11 +15,11 @@
     <div class="booking-grid">
         <div class="surface surface-pad booking-main-panel">
             <div class="booking-step">
-                <div class="form-section-title"><span class="step-number">01</span><span><strong>Pilih layanan</strong><small>Kurasi layanan untuk kunjunganmu.</small></span></div>
+                <div class="form-section-title"><span class="step-number">01</span><span><strong>Pilih layanan</strong><small>Pilih satu atau beberapa layanan.</small></span></div>
                 <div class="d-grid gap-2">
                     @forelse($services as $service)
                         <label class="booking-option luxe-booking-option" for="service-{{ $service->id }}">
-                            <span class="booking-option-main"><span class="booking-option-name">{{ $service->name }}</span><span class="booking-option-meta">{{ $service->duration_minutes }} menit · {{ $service->description ?: 'Layanan De Barba Studio' }}</span></span>
+                            <span class="booking-option-main"><span class="booking-option-name">{{ $service->name }}</span><span class="booking-option-meta">{{ $service->duration_minutes }} menit · {{ $service->description ?: 'Layanan barbershop' }}</span></span>
                             <span class="booking-option-end"><span class="booking-option-price">Rp{{ number_format($service->price, 0, ',', '.') }}</span><input class="form-check-input js-service-choice" id="service-{{ $service->id }}" type="checkbox" name="service_ids[]" value="{{ $service->id }}" data-price="{{ $service->price }}" data-duration="{{ $service->duration_minutes }}" @checked(in_array($service->id, old('service_ids', [])))></span>
                         </label>
                     @empty
@@ -30,7 +30,7 @@
 
             <div class="booking-divider"></div>
             <div class="booking-step">
-                <div class="form-section-title"><span class="step-number">02</span><span><strong>Pilih barber</strong><small>Tentukan barber untuk sesi grooming-mu.</small></span></div>
+                <div class="form-section-title"><span class="step-number">02</span><span><strong>Pilih barber</strong><small>Pilih barber yang tersedia.</small></span></div>
                 <label class="form-label" for="barber_id">Barber pilihan</label>
                 <select class="form-select" id="barber_id" name="barber_id" required>
                     <option value="">Pilih barber</option>
@@ -44,8 +44,8 @@
             <div class="booking-step">
                 <div class="form-section-title"><span class="step-number">03</span><span><strong>Tentukan jadwal</strong><small>Pilih tanggal dan waktu kunjungan.</small></span></div>
                 <label class="form-label" for="schedule_at">Tanggal dan waktu</label>
-                <input class="form-control" id="schedule_at" type="datetime-local" name="schedule_at" value="{{ old('schedule_at') }}" min="{{ now(config('app.timezone'))->addMinutes(30)->format('Y-m-d\\TH:i') }}" required>
-                <span class="form-hint"><i class="bi bi-clock me-1"></i>Jam operasional 09.00–21.00 WIB. Sistem memeriksa durasi dan bentrokan jadwal di server.</span>
+                <input class="form-control" id="schedule_at" type="datetime-local" name="schedule_at" value="{{ old('schedule_at') }}" min="{{ now(config('app.timezone'))->addMinutes((int) config('barbershop.minimum_notice_minutes', 30))->format('Y-m-d\\TH:i') }}" required>
+                <span class="form-hint"><i class="bi bi-clock me-1"></i>Jam layanan {{ str_replace(':', '.', config('barbershop.open_time', '09:00')) }}–{{ str_replace(':', '.', config('barbershop.close_time', '21:00')) }} WIB. Jadwal diperiksa kembali saat reservasi dikirim.</span>
             </div>
 
             <div class="booking-divider"></div>
@@ -60,14 +60,14 @@
         </div>
 
         <aside class="booking-aside luxe-booking-aside">
-            <span class="booking-summary-label">YOUR APPOINTMENT</span>
-            <div class="booking-summary-title">Booking summary<span class="title-period">.</span></div>
+            <span class="booking-summary-label">RINGKASAN RESERVASI</span>
+            <div class="booking-summary-title">Ringkasan reservasi</div>
             <div class="booking-summary-count"><span id="selected-count">0 layanan dipilih</span><i class="bi bi-receipt-cutoff"></i></div>
             <div id="selected-services" class="selected-services"><span class="summary-empty">Pilih satu atau lebih layanan untuk melihat ringkasan.</span></div>
             <div class="booking-summary-total"><span>Estimasi total</span><strong id="estimated-total">Rp0</strong></div>
             <div class="booking-summary-duration"><span><i class="bi bi-clock me-2"></i>Estimasi durasi</span><strong id="estimated-duration">0 menit</strong></div>
             <div class="booking-summary-note"><i class="bi bi-shield-check"></i><span>Harga dan durasi final dihitung kembali oleh server saat reservasi dikirim.</span></div>
-            <div class="booking-summary-foot">DE BARBA STUDIO · PRECISION IN EVERY DETAIL</div>
+            <div class="booking-summary-foot">DE BARBA BARBERSHOP</div>
         </aside>
     </div>
 </form>
