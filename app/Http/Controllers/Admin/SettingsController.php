@@ -84,13 +84,13 @@ class SettingsController extends Controller
         }, 3);
 
         if ($result === 'shift_conflict') {
-            return back()->withErrors(['open_time' => 'Jam operasional baru berada di luar satu atau lebih shift barber yang sudah tersimpan. Perbarui shift terlebih dahulu.']);
+            return redirect()->route('admin.settings.index')->withErrors(['open_time' => 'Jam operasional baru berada di luar satu atau lebih shift barber yang sudah tersimpan. Perbarui shift terlebih dahulu.']);
         }
         if ($result === 'booking_conflict') {
-            return back()->withErrors(['open_time' => 'Pengaturan baru bertabrakan dengan booking aktif yang sudah ada. Pindahkan booking terkait terlebih dahulu.']);
+            return redirect()->route('admin.settings.index')->withErrors(['open_time' => 'Pengaturan baru bertabrakan dengan booking aktif yang sudah ada. Pindahkan booking terkait terlebih dahulu.']);
         }
 
-        return back()->with('success', 'Jam operasional dan hari tutup berhasil diperbarui.');
+        return redirect()->route('admin.settings.index')->with('success', 'Jam operasional dan hari tutup berhasil diperbarui.');
     }
 
     public function storeClosure(Request $request): RedirectResponse
@@ -118,10 +118,10 @@ class SettingsController extends Controller
         }, 3);
 
         if ($hasBookings) {
-            return back()->withErrors(['closed_date' => 'Tanggal tersebut masih memiliki booking aktif. Pindahkan booking terlebih dahulu sebelum menutup barbershop.']);
+            return redirect()->route('admin.settings.index')->withErrors(['closed_date' => 'Tanggal tersebut masih memiliki booking aktif. Pindahkan booking terlebih dahulu sebelum menutup barbershop.']);
         }
 
-        return back()->with('success', 'Tanggal libur khusus berhasil ditambahkan.');
+        return redirect()->route('admin.settings.index')->with('success', 'Tanggal libur khusus berhasil ditambahkan.');
     }
 
     public function destroyClosure(ShopClosure $closure): RedirectResponse
@@ -132,6 +132,6 @@ class SettingsController extends Controller
             ShopClosure::query()->whereKey($closure->id)->lockForUpdate()->firstOrFail()->delete();
         }, 3);
 
-        return back()->with('success', 'Tanggal libur khusus berhasil dihapus.');
+        return redirect()->route('admin.settings.index')->with('success', 'Tanggal libur khusus berhasil dihapus.');
     }
 }

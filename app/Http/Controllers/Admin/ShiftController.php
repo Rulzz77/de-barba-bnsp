@@ -122,13 +122,13 @@ class ShiftController extends Controller
         }, 3);
 
         if ($result === 'outside_shop_hours') {
-            return back()->withErrors(['start_time' => 'Shift barber harus berada di dalam jam operasional barbershop.']);
+            return redirect()->route('admin.shifts.index')->withErrors(['start_time' => 'Shift barber harus berada di dalam jam operasional barbershop.']);
         }
         if ($result === 'booking_conflict') {
-            return back()->withErrors(['schedule' => 'Perubahan shift bertabrakan dengan booking aktif. Pindahkan booking tersebut terlebih dahulu.']);
+            return redirect()->route('admin.shifts.index')->withErrors(['schedule' => 'Perubahan shift bertabrakan dengan booking aktif. Pindahkan booking tersebut terlebih dahulu.']);
         }
 
-        return back()->with('success', 'Jadwal kerja barber berhasil diperbarui.');
+        return redirect()->route('admin.shifts.index')->with('success', 'Jadwal kerja barber berhasil diperbarui.');
     }
 
     public function storeTimeOff(Request $request): RedirectResponse
@@ -181,10 +181,10 @@ class ShiftController extends Controller
         }, 3);
 
         if ($result === 'booking_conflict') {
-            return back()->withErrors(['time_off' => 'Cuti tersebut bertabrakan dengan booking aktif. Pindahkan booking terkait terlebih dahulu.']);
+            return redirect()->route('admin.shifts.index')->withErrors(['time_off' => 'Cuti tersebut bertabrakan dengan booking aktif. Pindahkan booking terkait terlebih dahulu.']);
         }
 
-        return back()->with('success', 'Cuti atau ketidakhadiran barber berhasil ditambahkan.');
+        return redirect()->route('admin.shifts.index')->with('success', 'Cuti atau ketidakhadiran barber berhasil ditambahkan.');
     }
 
     public function destroyTimeOff(BarberTimeOff $timeOff): RedirectResponse
@@ -196,6 +196,6 @@ class ShiftController extends Controller
             BarberTimeOff::query()->whereKey($timeOff->id)->lockForUpdate()->firstOrFail()->delete();
         }, 3);
 
-        return back()->with('success', 'Jadwal cuti barber berhasil dihapus.');
+        return redirect()->route('admin.shifts.index')->with('success', 'Jadwal cuti barber berhasil dihapus.');
     }
 }

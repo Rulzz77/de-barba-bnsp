@@ -172,9 +172,9 @@ class BookingController extends Controller
         }, 3);
 
         if ($message !== null) {
-            return back()->with('error', $message);
+            return redirect()->route('bookings.index')->with('error', $message);
         }
 
-        return back()->with('success', 'Reservasi berhasil dibatalkan.');
+        return redirect()->route('bookings.index')->with('success', 'Reservasi berhasil dibatalkan.');
     }
 }
