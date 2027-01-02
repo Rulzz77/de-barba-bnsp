@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Barber;
-use App\Models\Booking;
 use App\Models\BarbershopSetting;
+use App\Models\Booking;
 use App\Models\Service;
 use App\Services\BookingAvailabilityService;
 use App\Services\ServiceCostCalculator;
@@ -13,16 +13,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class BookingController extends Controller
 {
     public function __construct(
         private readonly ServiceCostCalculator $calculator,
         private readonly BookingAvailabilityService $availability,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): View
     {
