@@ -24,7 +24,7 @@ class AuthController extends Controller
         }
 
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['bail', 'required', 'string', 'email'],
             'password' => ['required', 'string'],
         ]);
 
@@ -64,7 +64,7 @@ class AuthController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'email' => ['bail', 'required', 'string', 'email', 'max:150', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:25'],
             'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
         ]);
