@@ -23,8 +23,8 @@ Pencatatan reservasi secara manual berisiko menyebabkan data pelanggan tercecer,
 
 | Aktor | Hak akses |
 |---|---|
-| Pelanggan | Registrasi, login, melihat layanan/barber, membuat booking, melihat riwayat booking sendiri. |
-| Admin | Login, melihat dashboard, mengelola layanan dan barber, mengubah status booking, melihat laporan. |
+| Pelanggan | Registrasi, login, melihat layanan/barber/galeri, membuat booking, melihat riwayat sendiri, dan membatalkan booking yang memenuhi batas waktu. |
+| Admin | Login, dashboard, CRUD layanan/barber/galeri, mengatur jam usaha/shift/cuti, mencari booking, mengubah status, dan melihat laporan. |
 
 ## Kebutuhan fungsional
 
@@ -40,6 +40,13 @@ Pencatatan reservasi secara manual berisiko menyebabkan data pelanggan tercecer,
 | F-08 | Pelanggan hanya dapat melihat riwayat booking miliknya sendiri. |
 | F-09 | Admin dapat memproses status pending → confirmed → in progress → completed atau cancelled sesuai alur. |
 | F-10 | Admin dapat melihat jumlah transaksi dan total pendapatan transaksi selesai. |
+| F-11 | Admin dapat mengatur jam buka, jam tutup, dan hari tutup mingguan. |
+| F-12 | Admin dapat mengatur shift dan istirahat mingguan setiap barber. |
+| F-13 | Admin dapat menambahkan cuti atau ketidakhadiran barber untuk tanggal tertentu. |
+| F-14 | Admin dapat mengatur tanggal libur khusus barbershop. |
+| F-15 | Admin dapat mencari booking berdasarkan kode, pelanggan, barber, status, dan rentang tanggal. |
+| F-16 | Pelanggan dapat membatalkan booking pending/confirmed lebih dari 60 menit sebelum jadwal. |
+| F-17 | Admin dapat mengelola foto galeri publik. |
 
 ## Kebutuhan nonfungsional
 
@@ -47,8 +54,18 @@ Pencatatan reservasi secara manual berisiko menyebabkan data pelanggan tercecer,
 - Data disimpan dalam MySQL dengan foreign key, indeks, dan validasi server-side.
 - Kata sandi disimpan menggunakan hashing bawaan Laravel.
 - Halaman admin hanya dapat diakses akun ber-role admin.
-- Daftar booking, layanan, barber, dan laporan menggunakan pagination.
+- Daftar booking, layanan, barber, galeri, dan laporan menggunakan pagination.
+- Perubahan jadwal dan pembuatan booking memakai transaksi dan lock agar tidak saling mendahului.
 - Tampilan responsif dengan bahasa Indonesia.
+
+## Aturan bisnis
+
+- Jam operasional awal 09.00–21.00 dan dapat diubah melalui panel admin.
+- Hari tanpa shift khusus mengikuti jam usaha; shift dapat ditetapkan per barber dan hari.
+- Cuti dapat berlaku sehari penuh atau sebagian hari.
+- Buffer default 10 menit ditambahkan setelah durasi layanan.
+- Pembatalan mandiri hanya berlaku untuk status pending/confirmed lebih dari 60 menit sebelum jadwal.
+- Perubahan jam, shift, cuti, atau hari libur tidak boleh membuat booking aktif yang sudah ada menjadi tidak valid.
 
 ## Batasan ruang lingkup
 

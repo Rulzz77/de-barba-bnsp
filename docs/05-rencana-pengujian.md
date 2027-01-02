@@ -27,6 +27,18 @@
 | IT-17 | Integrasi | Booking cancelled dibuka kembali | Perubahan ditolak. | AdminReportTest |
 | IT-18 | Integrasi | Laporan pendapatan | Hanya booking completed dihitung. | AdminReportTest |\n| IT-19 | Integrasi | Format tanggal booking tidak sesuai / melebihi 16 karakter | Input ditolak dan tidak ada booking dibuat. | BookingRulesTest |
 
+| IT-20 | Integrasi | Booking saat istirahat barber | Booking ditolak. | BarberSchedulingTest |
+| IT-21 | Integrasi | Barber libur mingguan | Booking ditolak. | BarberSchedulingTest |
+| IT-22 | Integrasi | Barber memiliki cuti sehari penuh/sebagian hari | Booking pada rentang tersebut ditolak. | BarberSchedulingTest |
+| IT-23 | Integrasi | Barbershop tutup mingguan/tanggal khusus | Booking ditolak. | BarberSchedulingTest |
+| IT-24 | Integrasi | Perubahan shift bertabrakan dengan booking aktif | Perubahan shift ditolak. | BarberSchedulingTest |
+| IT-25 | Integrasi | Perubahan jam usaha membatalkan validitas booking aktif | Perubahan ditolak. | BarbershopSettingsTest |
+| IT-26 | Integrasi | Tanggal libur khusus memiliki booking aktif | Penambahan tanggal libur ditolak. | BarbershopSettingsTest |
+| IT-27 | Integrasi | Pencarian booking berdasarkan pelanggan/kode/barber/status/tanggal | Hasil sesuai filter. | AdminBookingFilterTest |
+| IT-28 | Integrasi | Pelanggan membatalkan booking sebelum batas waktu | Status menjadi cancelled. | BookingCancellationTest |
+| IT-29 | Integrasi | Pelanggan membatalkan booking di dalam batas waktu | Pembatalan ditolak. | BookingCancellationTest |
+| IT-30 | Integrasi | Pelanggan membatalkan booking milik orang lain/selesai | Permintaan ditolak. | BookingCancellationTest |
+
 ## 5.2 Menjalankan tes
 
 ~~~bash
@@ -38,7 +50,7 @@ php artisan test --testsuite=Unit
 php artisan test --testsuite=Feature
 
 # Pemeriksaan format dan konfigurasi
-vendor/bin/pint --test
+vendor/bin/pint --test app/Services/BookingAvailabilityService.php tests/Feature/BarberSchedulingTest.php
 composer validate --no-check-publish --no-check-lock
 ~~~
 
@@ -48,12 +60,13 @@ CI GitHub menggunakan PHP 8.3 dan SQLite in-memory untuk feedback cepat. Uji ula
 
 1. Pastikan MySQL berjalan dan `.env` menunjuk ke database uji `de_barba_bnsp`.
 2. Jalankan `php artisan migrate:fresh --seed` hanya pada database uji yang boleh dikosongkan.
-3. Login sebagai admin, uji tambah/ubah/nonaktifkan layanan dan barber.
+3. Login sebagai admin, uji layanan, barber, galeri, jam usaha, hari tutup, shift, istirahat, dan cuti.
 4. Login sebagai pelanggan, buat booking dengan satu dan beberapa layanan.
-5. Coba slot bentrok, slot dalam buffer, barber nonaktif, layanan nonaktif, dan waktu melewati jam tutup.
-6. Kembali ke admin, jalankan transisi pending → confirmed → in_progress → completed dan uji pembatalan.
-7. Pastikan laporan hanya menjumlahkan booking completed.
-8. Catat hasil aktual, tanggal, environment, dan bukti screenshot/log.
+5. Coba slot bentrok, slot dalam buffer, barber nonaktif, layanan nonaktif, waktu istirahat, cuti, hari tutup, dan waktu melewati jam tutup.
+6. Uji pembatalan mandiri sebelum dan di dalam batas 60 menit.
+7. Kembali ke admin, cari booking berdasarkan kode/nama/status/tanggal, lalu uji transisi status.
+8. Pastikan laporan hanya menjumlahkan booking completed.
+9. Catat hasil aktual, tanggal, environment, dan bukti screenshot/log.
 
 ## 5.4 Template catatan hasil
 

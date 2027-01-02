@@ -45,7 +45,7 @@
                 <div class="form-section-title"><span class="step-number">03</span><span><strong>Tentukan jadwal</strong><small>Pilih tanggal dan waktu kunjungan.</small></span></div>
                 <label class="form-label" for="schedule_at">Tanggal dan waktu</label>
                 <input class="form-control" id="schedule_at" type="datetime-local" name="schedule_at" value="{{ old('schedule_at') }}" min="{{ now(config('app.timezone'))->addMinutes((int) config('barbershop.minimum_notice_minutes', 30))->format('Y-m-d\\TH:i') }}" required>
-                <span class="form-hint"><i class="bi bi-clock me-1"></i>Jam layanan {{ str_replace(':', '.', config('barbershop.open_time', '09:00')) }}–{{ str_replace(':', '.', config('barbershop.close_time', '21:00')) }} WIB. Jadwal diperiksa kembali saat reservasi dikirim.</span>
+                <span class="form-hint"><i class="bi bi-clock me-1"></i>Jam layanan {{ $settings->openingTime() }}–{{ $settings->closingTime() }} WIB. Hari libur, shift barber, istirahat, dan cuti juga diperiksa saat reservasi dikirim.</span>
             </div>
 
             <div class="booking-divider"></div>

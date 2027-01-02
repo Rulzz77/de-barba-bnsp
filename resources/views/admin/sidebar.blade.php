@@ -12,6 +12,8 @@
     <div class="menu-divider">OPERASIONAL</div>
     <ul class="nav-list">
         <li><a href="{{ route('admin.bookings.index') }}" class="nav-link {{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}"><i class="bi bi-calendar2-check"></i><span>Kelola booking</span></a></li>
+        <li><a href="{{ route('admin.shifts.index') }}" class="nav-link {{ request()->routeIs('admin.shifts.*', 'admin.time-offs.*') ? 'active' : '' }}"><i class="bi bi-calendar-week"></i><span>Jadwal barber</span></a></li>
+        <li><a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}"><i class="bi bi-sliders"></i><span>Pengaturan usaha</span></a></li>
     </ul>
 
     <div class="menu-divider">DATA MASTER</div>
@@ -28,6 +30,6 @@
 
     <div class="sidebar-bottom">
         <a href="{{ route('home') }}"><i class="bi bi-arrow-left"></i><span>Kembali ke situs</span></a>
-        <div class="sidebar-note">Kelola reservasi, layanan, barber, galeri, dan laporan De Barba dari satu tempat.</div>
+        <div class="sidebar-note">Kelola reservasi, jadwal, layanan, barber, galeri, dan laporan De Barba dari satu tempat.</div>
     </div>
 </div>
