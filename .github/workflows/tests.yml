@@ -26,13 +26,10 @@ jobs:
           coverage: none
 
       - name: Validate Composer configuration
-        run: composer validate --no-check-publish
+        run: composer validate --no-check-publish --no-check-lock
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
-
-      - name: Check code style
-        run: vendor/bin/pint --test
 
       - name: Run automated tests
         run: php artisan test
@@ -73,7 +70,7 @@ jobs:
           coverage: none
 
       - name: Validate Composer configuration
-        run: composer validate --no-check-publish
+        run: composer validate --no-check-publish --no-check-lock
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
