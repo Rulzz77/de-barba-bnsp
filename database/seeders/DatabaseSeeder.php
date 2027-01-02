@@ -11,12 +11,18 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        // All sample accounts and catalog data are limited to development/test.
+        // Running the seeder in production must not create fictional users or staff.
+        if (!app()->environment(['local', 'testing'])) {
+            return;
+        }
+
+        User::firstOrCreate(
             ['email' => 'admin@debarba.test'],
             ['name' => 'Admin De Barba', 'phone' => '080000000000', 'password' => 'password123', 'role' => 'admin'],
         );
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'customer@debarba.test'],
             ['name' => 'Pelanggan Demo', 'phone' => '081234567890', 'password' => 'password123', 'role' => 'customer'],
         );
@@ -26,7 +32,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Fade Haircut', 'description' => 'Potongan fade modern.', 'price' => 45000, 'duration_minutes' => 40],
             ['name' => 'Haircut + Wash', 'description' => 'Potong rambut dan keramas.', 'price' => 55000, 'duration_minutes' => 50],
         ] as $service) {
-            Service::updateOrCreate(['name' => $service['name']], $service + ['is_active' => true]);
+            Service::firstOrCreate(['name' => $service['name']], $service + ['is_active' => true]);
         }
 
         foreach (['Andi', 'Bima', 'Candra'] as $name) {

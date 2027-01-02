@@ -7,7 +7,7 @@ Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen s
 - Registrasi dan login dengan pembagian peran admin dan pelanggan.
 - CRUD layanan dan barber oleh admin.
 - Booking pelanggan dengan kalkulasi harga/durasi dari database.
-- Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, dan jeda persiapan.
+- Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, jeda persiapan, dan batas minimal waktu pemesanan.
 - Riwayat booking pribadi pelanggan dan pengelolaan status booking oleh admin.
 - Dashboard dan laporan pendapatan dari booking berstatus selesai.
 
@@ -44,7 +44,25 @@ php artisan serve
 | Admin | admin@debarba.test | password123 |
 | Pelanggan | customer@debarba.test | password123 |
 
-Akun demo hanya untuk lingkungan lokal. Jangan gunakan password contoh untuk deployment publik.
+Akun demo hanya dibuat pada environment `local` dan `testing`. Seeder production tidak membuat akun atau katalog contoh.
+
+Untuk menyiapkan akun admin production, buat akun tersendiri dengan email dan kata sandi yang kuat melalui Tinker:
+
+~~~bash
+php artisan tinker
+~~~
+
+~~~php
+\App\Models\User::create([
+    'name' => 'Administrator',
+    'email' => 'admin@domain-anda.com',
+    'phone' => '08xxxxxxxxxx',
+    'password' => \Illuminate\Support\Facades\Hash::make('GANTI-DENGAN-KATA-SANDI-KUAT'),
+    'role' => 'admin',
+]);
+~~~
+
+Setelah itu, masuk ke panel admin untuk memasukkan data barber dan layanan yang sebenarnya. Jangan gunakan kredensial demo di production.
 
 ## Pengujian
 
@@ -58,7 +76,7 @@ composer validate --no-check-publish --no-check-lock
 vendor/bin/pint --test
 ~~~
 
-Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi. Jalankan migrasi dan tes kembali menggunakan database lokal sebelum asesmen.\n\n**Catatan dependency sementara:** konfigurasi Composer saat ini memberi pengecualian terbatas untuk dua advisory Carbon yang memblokir versi stabil terbaru yang tersedia saat pengerjaan. Advisory tersebut tetap dapat dilihat pada audit; pengecualian harus dihapus setelah Carbon 3.17.0 atau versi perbaikan berikutnya tersedia, lalu jalankan `composer update nesbot/carbon` dan `composer audit`.
+Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi.
 
 ## Peta dokumen
 

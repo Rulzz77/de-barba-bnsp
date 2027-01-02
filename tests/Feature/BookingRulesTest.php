@@ -78,6 +78,45 @@ class BookingRulesTest extends TestCase
         $this->assertDatabaseCount('bookings', 0);
     }
 
+    public function test_booking_must_be_created_at_least_the_configured_notice_before_its_start(): void
+    {
+        $this->travelTo(now(config('app.timezone'))->setTime(10, 0));
+
+        $customer = $this->customer();
+        $barber = $this->barber();
+        $service = $this->service();
+
+        $response = $this->actingAs($customer)
+            ->from(route('bookings.create'))
+            ->post(route('bookings.store'), [
+                'service_ids' => [$service->id],
+                'barber_id' => $barber->id,
+                'schedule_at' => now(config('app.timezone'))->addMinutes(29)->format('Y-m-d\\TH:i'),
+            ]);
+
+        $response->assertSessionHasErrors('schedule_at');
+        $this->assertDatabaseCount('bookings', 0);
+    }
+
+    public function test_booking_is_allowed_at_the_exact_minimum_notice_boundary(): void
+    {
+        $this->travelTo(now(config('app.timezone'))->setTime(10, 0));
+
+        $customer = $this->customer();
+        $barber = $this->barber();
+        $service = $this->service();
+
+        $this->actingAs($customer)
+            ->post(route('bookings.store'), [
+                'service_ids' => [$service->id],
+                'barber_id' => $barber->id,
+                'schedule_at' => now(config('app.timezone'))->addMinutes(30)->format('Y-m-d\\TH:i'),
+            ])
+            ->assertRedirect(route('bookings.index'));
+
+        $this->assertDatabaseCount('bookings', 1);
+    }
+
     public function test_customer_only_sees_their_own_booking_history(): void
     {
         $customer = $this->customer();

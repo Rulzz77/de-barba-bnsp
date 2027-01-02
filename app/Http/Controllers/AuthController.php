@@ -17,8 +17,14 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
+        $email = $request->input('email');
+
+        if (is_string($email)) {
+            $request->merge(['email' => mb_strtolower(trim($email))]);
+        }
+
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['bail', 'required', 'string', 'email'],
             'password' => ['required', 'string'],
         ]);
 
@@ -40,11 +46,27 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        $normalized = [];
+
+        foreach (['name', 'email', 'phone'] as $field) {
+            $value = $request->input($field);
+
+            if (is_string($value)) {
+                $normalized[$field] = trim($value);
+            }
+        }
+
+        if (isset($normalized['email'])) {
+            $normalized['email'] = mb_strtolower($normalized['email']);
+        }
+
+        $request->merge($normalized);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'email' => ['bail', 'required', 'string', 'email', 'max:150', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:25'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
         ]);
 
         $user = User::create([...$data, 'role' => 'customer']);

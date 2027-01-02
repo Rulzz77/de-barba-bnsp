@@ -102,6 +102,55 @@ class AdminCatalogTest extends TestCase
         ]);
     }
 
+    public function test_service_name_must_be_unique(): void
+    {
+        $admin = $this->admin();
+
+        Service::create([
+            'name' => 'Haircut',
+            'price' => 35000,
+            'duration_minutes' => 30,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.services.store'), [
+                'name' => 'Haircut',
+                'price' => 40000,
+                'duration_minutes' => 35,
+                'is_active' => '1',
+            ])
+            ->assertSessionHasErrors('name');
+
+        $this->assertDatabaseCount('services', 1);
+    }
+
+    public function test_admin_can_update_a_service_without_changing_its_name(): void
+    {
+        $admin = $this->admin();
+        $service = Service::create([
+            'name' => 'Haircut',
+            'price' => 35000,
+            'duration_minutes' => 30,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->put(route('admin.services.update', $service), [
+                'name' => 'Haircut',
+                'price' => 40000,
+                'duration_minutes' => 35,
+                'is_active' => '1',
+            ])
+            ->assertRedirect(route('admin.services.index'));
+
+        $this->assertDatabaseHas('services', [
+            'id' => $service->id,
+            'name' => 'Haircut',
+            'price' => 40000,
+        ]);
+    }
+
     public function test_service_with_booking_history_cannot_be_deleted(): void
     {
         $admin = $this->admin();
@@ -136,6 +185,29 @@ class AdminCatalogTest extends TestCase
             'booking_id' => $booking->id,
             'service_id' => $service->id,
         ]);
+    }
+
+    public function test_barber_with_booking_history_cannot_be_deleted(): void
+    {
+        $admin = $this->admin();
+        $customer = $this->customer();
+        $barber = Barber::create(['name' => 'Raka', 'is_active' => true]);
+
+        Booking::create([
+            'user_id' => $customer->id,
+            'barber_id' => $barber->id,
+            'booking_code' => 'DB-BARBER001',
+            'schedule_at' => now()->addDay()->setTime(11, 0),
+            'total_price' => 40000,
+            'duration_minutes' => 30,
+            'status' => 'completed',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.barbers.destroy', $barber))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('barbers', ['id' => $barber->id]);
     }
 
     public function test_customer_cannot_open_admin_catalog_pages(): void
