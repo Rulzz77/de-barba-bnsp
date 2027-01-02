@@ -17,7 +17,11 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
+        $email = $request->input('email');
+
+        if (is_string($email)) {
+            $request->merge(['email' => mb_strtolower(trim($email))]);
+        }
 
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -42,11 +46,21 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
-        $request->merge([
-            'name' => trim((string) $request->input('name')),
-            'email' => mb_strtolower(trim((string) $request->input('email'))),
-            'phone' => trim((string) $request->input('phone')),
-        ]);
+        $normalized = [];
+
+        foreach (['name', 'email', 'phone'] as $field) {
+            $value = $request->input($field);
+
+            if (is_string($value)) {
+                $normalized[$field] = trim($value);
+            }
+        }
+
+        if (isset($normalized['email'])) {
+            $normalized['email'] = mb_strtolower($normalized['email']);
+        }
+
+        $request->merge($normalized);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
