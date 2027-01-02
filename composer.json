@@ -3,13 +3,18 @@
     "name": "rulzz77/de-barba-bnsp",
     "type": "project",
     "description": "Versi ringkas De Barba untuk proyek asesmen BNSP skema Analisis Program.",
-    "keywords": ["laravel", "barbershop", "bnsp", "analysis-program"],
+    "keywords": [
+        "laravel",
+        "barbershop",
+        "bnsp",
+        "analysis-program"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.1",
-        "nesbot/carbon": "^3.16.1"
+        "nesbot/carbon": "^3.17.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
@@ -37,7 +42,9 @@
             "@php artisan key:generate",
             "@php artisan migrate --seed"
         ],
-        "test": ["@php artisan test"],
+        "test": [
+            "@php artisan test"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
@@ -55,20 +62,6 @@
         "sort-packages": true,
         "allow-plugins": {
             "php-http/discovery": true
-        },
-        "policy": {
-            "advisories": {
-                "ignore-id": {
-                    "PKSA-b3p7-s4gx-q5h5": {
-                        "on-block": false,
-                        "reason": "Temporary until Carbon 3.17.0 or later is released. Booking dates are restricted to the fixed datetime-local format with a 16-character maximum; the app does not accept localized duration strings."
-                    },
-                    "PKSA-nd2j-dhbc-377c": {
-                        "on-block": false,
-                        "reason": "Temporary until Carbon 3.17.0 or later is released. The app does not call CarbonInterval::createFromFormat with user-controlled format strings."
-                    }
-                }
-            }
         }
     },
     "minimum-stability": "stable",
