@@ -1,5 +1,14 @@
 /* De Barba BNSP — warm, simple styles based on the original barbershop-web UI. */
 :root {
+    --db-bg: #faf3e8;
+    --db-bg-soft: #f1e6d7;
+    --db-panel: #fffcf7;
+    --db-panel-raised: #ffffff;
+    --db-line: #e5d8c7;
+    --db-line-strong: rgba(107,79,58,.24);
+    --db-gold: #8a684e;
+    --db-gold-bright: #8a684e;
+    --db-gold-soft: rgba(138,104,78,.12);
     --db-page: #faf3e8;
     --db-surface: #fffcf7;
     --db-surface-soft: #f1e6d7;
@@ -193,6 +202,11 @@ a:hover { color: var(--db-mocha); }
 .admin-table thead th { padding: 11px 10px; border-bottom: 1px solid var(--db-border); color: var(--db-muted); background: #f7f0e7; font-size: 10px; font-weight: 800; }
 .admin-table tbody td { padding: 12px 10px; border-color: #efe5d9; color: var(--db-text); font-size: 11px; vertical-align: middle; }
 .admin-empty { padding: 26px; border: 1px dashed #d9c9b7; border-radius: 10px; color: var(--db-muted); text-align: center; font-size: 12px; }
+.helper-panel { padding: 18px; border: 1px solid var(--db-border); border-radius: 11px; color: var(--db-text); background: var(--db-surface-soft); font-size: 12px; line-height: 1.7; }
+.helper-panel .text-light { color: var(--db-text) !important; }
+.table-shell { overflow: hidden; border: 1px solid var(--db-border); border-radius: 11px; background: var(--db-surface); }
+.empty-state { padding: 28px; border: 1px dashed #d9c9b7; border-radius: 11px; color: var(--db-muted); background: var(--db-surface); text-align: center; }
+.empty-icon { color: var(--db-mocha); }
 
 /* Booking, authentication, reports and catalogue pages */
 .booking-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(280px,.7fr); gap: 18px; align-items: start; }
