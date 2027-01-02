@@ -15,7 +15,7 @@ class AuthFlowTest extends TestCase
     {
         $response = $this->post(route('register.store'), [
             'name' => 'Pelanggan Baru',
-            'email' => 'new-customer@example.test',
+            'email' => ' New-Customer@Example.Test ',
             'phone' => '08123456789',
             'password' => 'password123',
             'password_confirmation' => 'password123',
@@ -48,6 +48,34 @@ class AuthFlowTest extends TestCase
         ])->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_login_accepts_email_with_different_letter_case_and_spaces(): void
+    {
+        $user = User::create([
+            'name' => 'Pelanggan',
+            'email' => 'member@example.test',
+            'phone' => '0812',
+            'password' => 'password123',
+            'role' => 'customer',
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => ' MEMBER@EXAMPLE.TEST ',
+            'password' => 'password123',
+        ])->assertRedirect(route('bookings.index'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_login_rejects_array_email_input_without_throwing(): void
+    {
+        $this->post(route('login.store'), [
+            'email' => ['unexpected'],
+            'password' => 'password123',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest();
     }
 
     public function test_invalid_credentials_are_rejected(): void
