@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Barber;
 use App\Models\Booking;
+use App\Models\BarbershopSetting;
 use App\Models\Service;
 use App\Services\BookingAvailabilityService;
 use App\Services\ServiceCostCalculator;
@@ -39,6 +40,7 @@ class BookingController extends Controller
         return view('bookings.create', [
             'services' => Service::query()->where('is_active', true)->orderBy('name')->get(),
             'barbers' => Barber::query()->where('is_active', true)->orderBy('name')->get(),
+            'settings' => BarbershopSetting::current(),
         ]);
     }
 
@@ -62,11 +64,13 @@ class BookingController extends Controller
             ]);
         }
 
+        // Ensure the singleton settings row exists before taking its lock.
+        BarbershopSetting::current();
+
         $booking = DB::transaction(function () use ($request, $data, $scheduleAt): Booking {
-            /*
-             * Lock barber first so simultaneous booking requests for the same
-             * barber are serialized. Recheck active state after acquiring lock.
-             */
+            // Booking, settings, shift and time-off changes use the same lock order.
+            $settings = BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+
             $barber = Barber::query()
                 ->whereKey($data['barber_id'])
                 ->lockForUpdate()
@@ -78,11 +82,6 @@ class BookingController extends Controller
                 ]);
             }
 
-            /*
-             * Lock service rows in a stable primary-key order. This keeps the
-             * lock acquisition order consistent when customers select several
-             * services in different combinations.
-             */
             $services = Service::query()
                 ->whereIn('id', $data['service_ids'])
                 ->where('is_active', true)
@@ -98,11 +97,10 @@ class BookingController extends Controller
 
             $totalPrice = $this->calculator->total($services);
             $duration = $this->calculator->duration($services);
+            $scheduleIssue = $this->availability->scheduleIssue($barber, $scheduleAt, $duration, $settings);
 
-            if (!$this->availability->isWithinOpeningHours($scheduleAt, $duration)) {
-                throw ValidationException::withMessages([
-                    'schedule_at' => 'Pilih waktu yang sesuai dengan jam layanan dan durasi layanan.',
-                ]);
+            if ($scheduleIssue !== null) {
+                throw ValidationException::withMessages(['schedule_at' => $scheduleIssue]);
             }
 
             if (!$this->availability->isAvailable($barber->id, $scheduleAt, $duration)) {
@@ -137,5 +135,46 @@ class BookingController extends Controller
         return redirect()
             ->route('bookings.index')
             ->with('success', 'Booking berhasil dibuat: '.$booking->booking_code);
+    }
+
+    public function cancel(Request $request, Booking $booking): RedirectResponse
+    {
+        abort_unless($booking->user_id === $request->user()->id, 404);
+
+        BarbershopSetting::current();
+
+        $message = DB::transaction(function () use ($request, $booking): ?string {
+            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            Barber::query()->whereKey($booking->barber_id)->lockForUpdate()->firstOrFail();
+
+            $lockedBooking = Booking::query()
+                ->whereKey($booking->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedBooking->user_id !== $request->user()->id) {
+                abort(404);
+            }
+
+            if (!in_array($lockedBooking->status, ['pending', 'confirmed'], true)) {
+                return 'Booking ini tidak lagi dapat dibatalkan melalui akun pelanggan.';
+            }
+
+            $cutoff = (int) config('barbershop.booking_cancellation_cutoff_minutes', 60);
+            if ($lockedBooking->schedule_at->lessThanOrEqualTo(now()->addMinutes($cutoff))) {
+                return "Pembatalan mandiri hanya tersedia lebih dari {$cutoff} menit sebelum jadwal.";
+            }
+
+            $lockedBooking->status = 'cancelled';
+            $lockedBooking->save();
+
+            return null;
+        }, 3);
+
+        if ($message !== null) {
+            return back()->with('error', $message);
+        }
+
+        return back()->with('success', 'Reservasi berhasil dibatalkan.');
     }
 }

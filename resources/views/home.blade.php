@@ -23,7 +23,7 @@
             <div class="home-hours">
                 <i class="bi bi-clock"></i>
                 <span>Jam layanan</span>
-                <strong>{{ str_replace(':', '.', config('barbershop.open_time', '09:00')) }}–{{ str_replace(':', '.', config('barbershop.close_time', '21:00')) }} WIB</strong>
+                <strong>{{ $settings->openingTime() }}–{{ $settings->closingTime() }} WIB</strong>
             </div>
         </div>
         <div class="home-hero-photo">
@@ -33,14 +33,9 @@
 
     <section class="home-section" id="layanan">
         <div class="home-section-heading">
-            <div>
-                <h2>Layanan</h2>
-                <p>Pilih layanan yang sesuai dengan kebutuhanmu.</p>
-            </div>
+            <div><h2>Layanan</h2><p>Pilih layanan yang sesuai dengan kebutuhanmu.</p></div>
             @auth
-                @if(!auth()->user()->isAdmin())
-                    <a href="{{ route('bookings.create') }}">Buat reservasi <i class="bi bi-arrow-right"></i></a>
-                @endif
+                @if(!auth()->user()->isAdmin())<a href="{{ route('bookings.create') }}">Buat reservasi <i class="bi bi-arrow-right"></i></a>@endif
             @else
                 <a href="{{ route('register') }}">Buat reservasi <i class="bi bi-arrow-right"></i></a>
             @endauth
@@ -48,12 +43,8 @@
         <div class="home-card-grid">
             @forelse($services as $service)
                 <article class="home-service-card">
-                    <h3>{{ $service->name }}</h3>
-                    <p>{{ $service->description ?: 'Layanan barbershop.' }}</p>
-                    <div class="home-card-meta">
-                        <strong>Rp{{ number_format($service->price, 0, ',', '.') }}</strong>
-                        <span>{{ $service->duration_minutes }} menit</span>
-                    </div>
+                    <h3>{{ $service->name }}</h3><p>{{ $service->description ?: 'Layanan barbershop.' }}</p>
+                    <div class="home-card-meta"><strong>Rp{{ number_format($service->price, 0, ',', '.') }}</strong><span>{{ $service->duration_minutes }} menit</span></div>
                 </article>
             @empty
                 <div class="home-empty">Belum ada layanan yang tersedia.</div>
@@ -62,21 +53,10 @@
     </section>
 
     <section class="home-section">
-        <div class="home-section-heading">
-            <div>
-                <h2>Barber kami</h2>
-                <p>Kenali barber yang bisa kamu pilih saat reservasi.</p>
-            </div>
-        </div>
+        <div class="home-section-heading"><div><h2>Barber kami</h2><p>Kenali barber yang bisa kamu pilih saat reservasi.</p></div></div>
         <div class="home-card-grid home-barber-grid">
             @forelse($barbers as $barber)
-                <article class="home-barber-card">
-                    <span class="home-barber-avatar">{{ mb_strtoupper(mb_substr($barber->name, 0, 1)) }}</span>
-                    <div>
-                        <h3>{{ $barber->name }}</h3>
-                        <p>Barber De Barba</p>
-                    </div>
-                </article>
+                <article class="home-barber-card"><span class="home-barber-avatar">{{ mb_strtoupper(mb_substr($barber->name, 0, 1)) }}</span><div><h3>{{ $barber->name }}</h3><p>Barber De Barba</p></div></article>
             @empty
                 <div class="home-empty">Informasi barber belum tersedia.</div>
             @endforelse

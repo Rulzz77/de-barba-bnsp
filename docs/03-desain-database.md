@@ -184,3 +184,54 @@ SERVICES
 ~~~
 
 Satu pengguna dan satu barber dapat berelasi dengan banyak booking. Setiap booking memiliki satu atau lebih baris detail layanan, sedangkan satu layanan dapat muncul pada banyak detail booking. Tabel `booking_details` menjadi penghubung relasi many-to-many antara `bookings` dan `services`. Kolom harga dan durasi di tabel detail merupakan snapshot transaksi.
+
+## 3.8 Struktur data operasional
+
+### Tabel barber_schedules
+
+| Kolom | Tipe / batasan | Keterangan |
+|---|---|---|
+| id | BIGINT, PK | Identitas jadwal. |
+| barber_id | BIGINT, FK → barbers.id, CASCADE | Barber pemilik jadwal. |
+| day_of_week | TINYINT, 0–6 | Hari mingguan, Minggu = 0. |
+| start_time / end_time | TIME, NULL | Jam kerja. |
+| break_start / break_end | TIME, NULL | Rentang istirahat; keduanya kosong atau diisi. |
+| is_day_off | BOOLEAN | Menandai hari libur barber. |
+| barber_id + day_of_week | UNIQUE | Satu konfigurasi jadwal per barber per hari. |
+
+### Tabel barber_time_offs
+
+| Kolom | Tipe / batasan | Keterangan |
+|---|---|---|
+| id | BIGINT, PK | Identitas cuti/izin. |
+| barber_id | BIGINT, FK → barbers.id, CASCADE | Barber terkait. |
+| off_date | DATE | Tanggal ketidakhadiran. |
+| start_time / end_time | TIME, NULL | Rentang waktu; kosong keduanya berarti sehari penuh. |
+| reason | VARCHAR(160), NULL | Keterangan. |
+
+### Tabel barbershop_settings dan shop_closures
+
+| Tabel / kolom | Tipe / batasan | Keterangan |
+|---|---|---|
+| barbershop_settings.id | BIGINT, PK | Record tunggal menggunakan id 1. |
+| barbershop_settings.open_time | TIME | Jam buka. |
+| barbershop_settings.close_time | TIME | Jam tutup. |
+| barbershop_settings.closed_days | JSON, NULL | Array hari tutup mingguan, Minggu = 0. |
+| shop_closures.id | BIGINT, PK | Identitas tanggal libur. |
+| shop_closures.closed_date | DATE, UNIQUE | Tanggal libur khusus. |
+| shop_closures.reason | VARCHAR(160), NULL | Keterangan libur. |
+
+### Tabel galleries
+
+| Kolom | Tipe / batasan | Keterangan |
+|---|---|---|
+| id | BIGINT, PK | Identitas foto. |
+| title | VARCHAR | Judul galeri. |
+| image_path | VARCHAR | Path foto pada public storage. |
+
+### Relasi operasional
+
+- Satu barber memiliki banyak jadwal mingguan dan banyak catatan ketidakhadiran.
+- Pengaturan usaha disimpan pada satu record; tanggal libur khusus disimpan terpisah.
+- Galeri berdiri sendiri dan tidak berelasi dengan data booking.
+- Perubahan jadwal yang bertabrakan dengan booking aktif ditolak oleh aplikasi.

@@ -7,10 +7,13 @@ Dokumen ini membantu menyiapkan bukti untuk demonstrasi proyek De Barba pada ske
 1. Jalankan MySQL dan aplikasi melalui Laragon.
 2. Login sebagai pelanggan demo, tampilkan daftar layanan/barber, buat booking, lalu buka riwayat booking.
 3. Coba membuat booking pada slot yang bentrok dan slot yang masih berada dalam buffer.
-4. Login sebagai admin, tampilkan dashboard, CRUD layanan/barber, daftar booking, perubahan status, dan laporan.
-5. Tunjukkan pembatasan akses ketika pelanggan membuka URL admin.
-6. Tunjukkan struktur migration, model Eloquent, query SQL, service kalkulasi, dan service ketersediaan jadwal.
-7. Jalankan seluruh tes dan tampilkan hasilnya.
+4. Tampilkan jam buka, hari tutup, tanggal libur khusus, shift barber, jam istirahat, serta pengaturan cuti.
+5. Login sebagai pelanggan, buat booking, tampilkan riwayat, dan uji pembatalan sebelum serta di dalam batas 60 menit.
+6. Tunjukkan pencarian/filter booking berdasarkan kode, pelanggan, barber, status, dan rentang tanggal.
+7. Login kembali sebagai admin, tampilkan perubahan status, galeri, dashboard, dan laporan.
+8. Tunjukkan pembatasan akses ketika pelanggan membuka URL admin.
+9. Tunjukkan migration, model Eloquent, query SQL, kalkulator harga/durasi, dan service ketersediaan jadwal.
+10. Jalankan seluruh tes dan tampilkan hasilnya.
 
 Gunakan akun demo lokal saja. Jangan mengambil screenshot yang menampilkan password, file .env, token, atau identitas pelanggan nyata.
 

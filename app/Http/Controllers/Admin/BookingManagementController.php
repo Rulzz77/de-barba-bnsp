@@ -12,11 +12,6 @@ use Illuminate\Validation\Rule;
 
 class BookingManagementController extends Controller
 {
-    /**
-     * Status transitions are intentionally one-way. Reloading and locking the
-     * row inside the transaction prevents concurrent admin requests from
-     * overwriting a status using a stale route-bound model.
-     */
     private const ALLOWED_TRANSITIONS = [
         'pending' => ['confirmed', 'cancelled'],
         'confirmed' => ['in_progress', 'cancelled'],
@@ -29,12 +24,28 @@ class BookingManagementController extends Controller
     {
         $filters = $request->validate([
             'status' => ['nullable', Rule::in(Booking::STATUSES)],
+            'q' => ['nullable', 'string', 'max:100'],
+            'date_from' => ['nullable', 'date_format:Y-m-d'],
+            'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
+            'sort' => ['nullable', Rule::in(['asc', 'desc'])],
         ]);
 
         $bookings = Booking::query()
             ->with(['customer', 'barber', 'services'])
             ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
-            ->latest('schedule_at')
+            ->when($filters['q'] ?? null, function ($query, $search): void {
+                $query->where(function ($nested) use ($search): void {
+                    $nested->where('booking_code', 'like', '%'.$search.'%')
+                        ->orWhereHas('customer', function ($customer) use ($search): void {
+                            $customer->where('name', 'like', '%'.$search.'%')
+                                ->orWhere('email', 'like', '%'.$search.'%');
+                        })
+                        ->orWhereHas('barber', fn ($barber) => $barber->where('name', 'like', '%'.$search.'%'));
+                });
+            })
+            ->when($filters['date_from'] ?? null, fn ($query, $date) => $query->whereDate('schedule_at', '>=', $date))
+            ->when($filters['date_to'] ?? null, fn ($query, $date) => $query->whereDate('schedule_at', '<=', $date))
+            ->orderBy('schedule_at', $filters['sort'] ?? 'desc')
             ->paginate(15)
             ->withQueryString();
 

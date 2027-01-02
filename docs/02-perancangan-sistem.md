@@ -16,17 +16,27 @@ flowchart LR
       UC7((Kelola status booking))
       UC8((Lihat laporan))
       UC9((Lihat dashboard))
+      UC10((Kelola galeri))
+      UC11((Atur shift dan cuti barber))
+      UC12((Atur jam usaha dan hari libur))
+      UC13((Cari booking))
+      UC14((Batalkan booking sendiri))
     end
     Customer --> UC1
     Customer --> UC2
     Customer --> UC3
     Customer --> UC4
+    Customer --> UC14
     Admin --> UC1
     Admin --> UC5
     Admin --> UC6
     Admin --> UC7
     Admin --> UC8
     Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+    Admin --> UC12
+    Admin --> UC13
 ~~~
 
 ## 2.2 Class Diagram
@@ -231,3 +241,9 @@ Transisi bersifat satu arah. Status `completed` dan `cancelled` merupakan status
 - Booking `cancelled` dan `completed` tidak memblokir slot baru.
 - Pendapatan laporan hanya menghitung booking `completed`.
 - Harga dan durasi transaksi disalin ke `booking_details` saat booking dibuat agar perubahan harga master tidak mengubah riwayat.
+
+## 2.8 Operasional dan jadwal
+
+Selain pengecekan bentrokan booking, proses reservasi membaca jam usaha, hari tutup mingguan, tanggal libur khusus, shift barber, istirahat, dan ketidakhadiran pada tanggal yang dipilih. Jadwal mingguan yang belum diatur mengikuti jam usaha. Perubahan shift, jam usaha, dan penambahan libur/cuti terlebih dahulu memeriksa booking aktif agar tidak menimbulkan reservasi yang tidak valid.
+
+Admin booking menyediakan pencarian kode booking, nama/email pelanggan, nama barber, filter status, rentang tanggal, serta urutan waktu. Pembatalan mandiri pelanggan hanya tersedia untuk booking pending atau confirmed di luar batas waktu pembatalan yang ditetapkan.

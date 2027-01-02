@@ -21,4 +21,14 @@ class Barber extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function schedules(): HasMany
+    {
+        return $this->hasMany(BarberSchedule::class);
+    }
+
+    public function timeOffs(): HasMany
+    {
+        return $this->hasMany(BarberTimeOff::class);
+    }
 }

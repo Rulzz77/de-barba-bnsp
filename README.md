@@ -7,8 +7,10 @@ Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen s
 - Registrasi dan login dengan pembagian peran admin dan pelanggan.
 - CRUD layanan dan barber oleh admin.
 - Booking pelanggan dengan kalkulasi harga/durasi dari database.
-- Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, jeda persiapan, dan batas minimal waktu pemesanan.
-- Riwayat booking pribadi pelanggan dan pengelolaan status booking oleh admin.
+- Pengaturan jam buka, hari tutup mingguan, dan tanggal libur khusus.
+- Jadwal kerja mingguan barber, istirahat, serta cuti atau ketidakhadiran.
+- Validasi shift, jam usaha, bentrokan booking, buffer persiapan, dan batas minimal waktu pemesanan.
+- Riwayat booking pribadi, pembatalan mandiri sebelum batas waktu, serta pencarian/filter booking admin.
 - Dashboard dan laporan pendapatan dari booking berstatus selesai.
 - Galeri foto yang dapat diisi dan dikelola admin.
 
@@ -61,7 +63,7 @@ php artisan tinker
 ]);
 ~~~
 
-Setelah itu, masuk ke panel admin untuk memasukkan data barber, layanan, dan foto galeri. Perintah `php artisan storage:link` diperlukan agar foto galeri dari storage dapat ditampilkan di situs.
+Setelah itu, masuk ke panel admin untuk memasukkan data barber, layanan, dan foto galeri. Jadwal barber dan jam usaha bisa diatur pada menu Operasional. Perintah `php artisan storage:link` diperlukan agar foto galeri dari storage dapat ditampilkan di situs.
 
 ## Pengujian
 
