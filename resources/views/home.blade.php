@@ -1,88 +1,86 @@
 @extends('layouts.app')
-@section('title', 'De Barba Studio')
+@section('title', 'De Barba Barbershop')
 @section('content')
-<section class="hero-section">
-    <div class="hero-grid">
-        <div class="hero-copy">
-            <div class="hero-overline"><span class="hero-overline-line"></span><span>THE MODERN GENTLEMAN'S RITUAL</span></div>
-            <h1 class="hero-title">A sharper look.<br><em>A stronger presence.</em></h1>
-            <p class="hero-description">Bukan sekadar potong rambut. Nikmati pengalaman grooming yang dibuat dengan ketelitian, karakter, dan perhatian pada setiap detail.</p>
-            <div class="hero-actions">
+<div class="home-page">
+    <section class="home-hero">
+        <div class="home-hero-copy">
+            <span class="home-brand-label">DE BARBA BARBERSHOP</span>
+            <h1>Potong rambut jadi lebih praktis.</h1>
+            <p>Pilih layanan, tentukan barber, lalu ambil jadwal yang tersedia. Reservasi dan riwayat kunjungan tersimpan di akunmu.</p>
+            <div class="home-actions">
                 @auth
-                    <a class="btn btn-brand btn-lg" href="{{ route('bookings.create') }}">Reservasi Sekarang <i class="bi bi-arrow-up-right ms-2"></i></a>
+                    @if(auth()->user()->isAdmin())
+                        <a class="btn btn-brand" href="{{ route('admin.dashboard') }}">Buka dashboard</a>
+                    @else
+                        <a class="btn btn-brand" href="{{ route('bookings.create') }}">Buat reservasi</a>
+                        <a class="btn btn-outline-brand" href="{{ route('bookings.index') }}">Lihat reservasi saya</a>
+                    @endif
                 @else
-                    <a class="btn btn-brand btn-lg" href="{{ route('register') }}">Mulai Pengalaman <i class="bi bi-arrow-up-right ms-2"></i></a>
+                    <a class="btn btn-brand" href="{{ route('register') }}">Buat reservasi</a>
+                    <a class="btn btn-outline-brand" href="{{ route('login') }}">Masuk</a>
                 @endauth
-                <a class="btn btn-outline-luxe btn-lg" href="#layanan">Jelajahi Layanan</a>
             </div>
-            <div class="hero-assurance"><i class="bi bi-shield-check"></i><span>Jadwal terverifikasi · Harga transparan · Reservasi personal</span></div>
+            <div class="home-hours">
+                <i class="bi bi-clock"></i>
+                <span>Jam layanan</span>
+                <strong>{{ str_replace(':', '.', config('barbershop.open_time', '09:00')) }}–{{ str_replace(':', '.', config('barbershop.close_time', '21:00')) }} WIB</strong>
+            </div>
         </div>
-        <div class="hero-visual">
-            <img src="https://images.unsplash.com/photo-1792523227995-9ac04cf1d94d?auto=format&fit=crop&w=1800&q=85" alt="Interior barbershop premium dengan kursi barber hitam dan aksen emas" fetchpriority="high">
-            <div class="hero-photo-overlay"></div>
-            <div class="hero-image-label"><span class="image-label-index">01 / THE STUDIO</span><strong>Where details<br>make the difference.</strong><span>DE BARBA · GROOMING STUDIO</span></div>
-            <div class="hero-vertical-mark">PRECISION · STYLE · CHARACTER</div>
+        <div class="home-hero-photo">
+            <img src="https://images.unsplash.com/photo-1792523227995-9ac04cf1d94d?auto=format&fit=crop&w=1500&q=80" alt="Suasana interior barbershop">
         </div>
-    </div>
-    <div class="hero-bottomline"><span>AN EXPERIENCE, NOT JUST A HAIRCUT</span><span>EST. DE BARBA STUDIO <i class="bi bi-arrow-down-right"></i></span></div>
-</section>
+    </section>
 
-<section class="studio-promise" aria-label="Keunggulan De Barba">
-    <div class="promise-item"><span class="promise-index">01</span><div><strong>Precision in every cut</strong><span>Detail yang dikerjakan dengan teliti.</span></div></div>
-    <div class="promise-item"><span class="promise-index">02</span><div><strong>Your time matters</strong><span>Reservasi dan jadwal lebih tertata.</span></div></div>
-    <div class="promise-item"><span class="promise-index">03</span><div><strong>Service with character</strong><span>Pengalaman personal di setiap kunjungan.</span></div></div>
-</section>
-
-<section class="content-section" id="layanan">
-    <div class="section-heading luxe-section-heading">
-        <div><span class="eyebrow">CURATED FOR YOUR STYLE</span><h2 class="section-title">The grooming menu<span class="title-period">.</span></h2><p class="section-note">Layanan pilihan untuk tampilan yang bersih, rapi, dan berkarakter.</p></div>
-        @auth
-            <a class="text-link" href="{{ route('bookings.create') }}">Pilih layanan <i class="bi bi-arrow-up-right"></i></a>
-        @else
-            <a class="text-link" href="{{ route('register') }}">Mulai reservasi <i class="bi bi-arrow-up-right"></i></a>
-        @endauth
-    </div>
-    <div class="row g-3">
-        @forelse($services as $index => $service)
-            <div class="col-md-6 col-xl-4">
-                <article class="service-card">
-                    <div class="service-card-top"><span class="service-index">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span><span class="service-icon"><i class="bi bi-scissors"></i></span></div>
+    <section class="home-section" id="layanan">
+        <div class="home-section-heading">
+            <div>
+                <h2>Layanan</h2>
+                <p>Pilih layanan yang sesuai dengan kebutuhanmu.</p>
+            </div>
+            @auth
+                @if(!auth()->user()->isAdmin())
+                    <a href="{{ route('bookings.create') }}">Buat reservasi <i class="bi bi-arrow-right"></i></a>
+                @endif
+            @else
+                <a href="{{ route('register') }}">Buat reservasi <i class="bi bi-arrow-right"></i></a>
+            @endauth
+        </div>
+        <div class="home-card-grid">
+            @forelse($services as $service)
+                <article class="home-service-card">
                     <h3>{{ $service->name }}</h3>
-                    <p>{{ $service->description ?: 'Perawatan dengan hasil rapi dan perhatian pada detail.' }}</p>
-                    <div class="service-meta"><span class="service-price">Rp{{ number_format($service->price, 0, ',', '.') }}</span><span class="service-duration"><i class="bi bi-clock me-1"></i>{{ $service->duration_minutes }} menit</span></div>
+                    <p>{{ $service->description ?: 'Layanan barbershop.' }}</p>
+                    <div class="home-card-meta">
+                        <strong>Rp{{ number_format($service->price, 0, ',', '.') }}</strong>
+                        <span>{{ $service->duration_minutes }} menit</span>
+                    </div>
                 </article>
-            </div>
-        @empty
-            <div class="col-12"><div class="surface-flat empty-state"><div class="empty-icon"><i class="bi bi-scissors"></i></div><h3>Layanan sedang disiapkan</h3><p>Daftar layanan akan tampil setelah admin menambahkan layanan aktif.</p></div></div>
-        @endforelse
-    </div>
-</section>
+            @empty
+                <div class="home-empty">Belum ada layanan yang tersedia.</div>
+            @endforelse
+        </div>
+    </section>
 
-<section class="content-section barber-section">
-    <div class="section-heading luxe-section-heading">
-        <div><span class="eyebrow">THE CRAFTSMEN</span><h2 class="section-title">Meet your barber<span class="title-period">.</span></h2><p class="section-note">Pilih barber yang paling sesuai dengan gaya dan jadwalmu.</p></div>
-    </div>
-    <div class="row g-3">
-        @forelse($barbers as $index => $barber)
-            <div class="col-sm-6 col-lg-4">
-                <article class="barber-card">
-                    <div class="barber-avatar-wrap"><span class="barber-avatar">{{ mb_strtoupper(mb_substr($barber->name, 0, 1)) }}</span><span class="barber-availability"></span></div>
-                    <div class="barber-profile"><span class="barber-number">BARBER / {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $barber->name }}</h3><span class="barber-caption">De Barba Studio · Grooming Specialist</span></div>
-                    <i class="bi bi-arrow-up-right barber-arrow"></i>
+    <section class="home-section">
+        <div class="home-section-heading">
+            <div>
+                <h2>Barber kami</h2>
+                <p>Kenali barber yang bisa kamu pilih saat reservasi.</p>
+            </div>
+        </div>
+        <div class="home-card-grid home-barber-grid">
+            @forelse($barbers as $barber)
+                <article class="home-barber-card">
+                    <span class="home-barber-avatar">{{ mb_strtoupper(mb_substr($barber->name, 0, 1)) }}</span>
+                    <div>
+                        <h3>{{ $barber->name }}</h3>
+                        <p>Barber De Barba</p>
+                    </div>
                 </article>
-            </div>
-        @empty
-            <div class="col-12"><div class="surface-soft p-4 muted small">Informasi barber akan ditampilkan setelah data tersedia.</div></div>
-        @endforelse
-    </div>
-</section>
-
-<section class="appointment-banner">
-    <div><span class="eyebrow">MAKE ROOM FOR YOURSELF</span><h2>Good style is never<br>an accident<span class="title-period">.</span></h2><p>Luangkan waktu untuk tampil lebih percaya diri. Pilih layanan dan jadwal yang paling nyaman.</p></div>
-    @auth
-        <a class="btn btn-brand btn-lg" href="{{ route('bookings.create') }}">Atur Kunjungan <i class="bi bi-arrow-up-right ms-2"></i></a>
-    @else
-        <a class="btn btn-brand btn-lg" href="{{ route('register') }}">Buat Reservasi <i class="bi bi-arrow-up-right ms-2"></i></a>
-    @endauth
-</section>
+            @empty
+                <div class="home-empty">Informasi barber belum tersedia.</div>
+            @endforelse
+        </div>
+    </section>
+</div>
 @endsection
