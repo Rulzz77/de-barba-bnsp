@@ -160,11 +160,13 @@ class BarberSchedulingTest extends TestCase
             'reason' => 'Cuti pribadi',
         ])->assertRedirect(route('admin.shifts.index'));
 
-        $this->assertDatabaseHas('barber_time_offs', [
-            'barber_id' => $barber->id,
-            'off_date' => $date->toDateString(),
-            'reason' => 'Cuti pribadi',
-        ]);
+        $this->assertTrue(
+            BarberTimeOff::query()
+                ->where('barber_id', $barber->id)
+                ->whereDate('off_date', $date->toDateString())
+                ->where('reason', 'Cuti pribadi')
+                ->exists(),
+        );
     }
 
     public function test_admin_cannot_add_a_shift_day_off_or_time_off_that_conflicts_with_an_active_booking(): void

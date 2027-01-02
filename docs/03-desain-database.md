@@ -213,7 +213,8 @@ Satu pengguna dan satu barber dapat berelasi dengan banyak booking. Setiap booki
 
 | Tabel / kolom | Tipe / batasan | Keterangan |
 |---|---|---|
-| barbershop_settings.id | BIGINT, PK | Record tunggal menggunakan id 1. |
+| barbershop_settings.id | BIGINT, PK | Identitas record pengaturan. |
+| barbershop_settings.setting_key | VARCHAR(40), UNIQUE | Kunci tunggal bernilai `main`; tidak bergantung pada urutan auto-increment. |
 | barbershop_settings.open_time | TIME | Jam buka. |
 | barbershop_settings.close_time | TIME | Jam tutup. |
 | barbershop_settings.closed_days | JSON, NULL | Array hari tutup mingguan, Minggu = 0. |
