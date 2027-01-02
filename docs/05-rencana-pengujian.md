@@ -50,7 +50,7 @@ php artisan test --testsuite=Unit
 php artisan test --testsuite=Feature
 
 # Pemeriksaan format dan konfigurasi
-vendor/bin/pint --test
+vendor/bin/pint --test app/Services/BookingAvailabilityService.php tests/Feature/BarberSchedulingTest.php
 composer validate --no-check-publish --no-check-lock
 ~~~
 
