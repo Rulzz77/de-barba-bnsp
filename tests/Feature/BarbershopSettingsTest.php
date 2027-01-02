@@ -95,10 +95,9 @@ class BarbershopSettingsTest extends TestCase
             ])
             ->assertRedirect(route('admin.settings.index'));
 
-        $this->assertDatabaseHas('shop_closures', [
-            'closed_date' => $date,
-            'reason' => 'Libur khusus',
-        ]);
+        $this->assertTrue(
+            ShopClosure::query()->whereDate('closed_date', $date)->where('reason', 'Libur khusus')->exists(),
+        );
     }
 
     public function test_admin_cannot_add_a_special_closure_with_an_active_booking(): void

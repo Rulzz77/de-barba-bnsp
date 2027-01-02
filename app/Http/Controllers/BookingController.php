@@ -69,7 +69,7 @@ class BookingController extends Controller
 
         $booking = DB::transaction(function () use ($request, $data, $scheduleAt): Booking {
             // Booking, settings, shift and time-off changes use the same lock order.
-            $settings = BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            $settings = BarbershopSetting::lockCurrent();
 
             $barber = Barber::query()
                 ->whereKey($data['barber_id'])

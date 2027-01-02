@@ -72,7 +72,7 @@ class ShiftController extends Controller
         BarbershopSetting::current();
 
         $result = DB::transaction(function () use ($barber, $data, $day, $isDayOff): string {
-            $settings = BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            $settings = BarbershopSetting::lockCurrent();
             $lockedBarber = Barber::query()->whereKey($barber->id)->lockForUpdate()->firstOrFail();
 
             if (!$isDayOff && (

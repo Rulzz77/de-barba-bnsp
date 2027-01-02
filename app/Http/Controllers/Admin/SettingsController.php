@@ -45,7 +45,7 @@ class SettingsController extends Controller
 
         BarbershopSetting::current();
         $result = DB::transaction(function () use ($data, $closedDays): string {
-            $settings = BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            $settings = BarbershopSetting::lockCurrent();
             $openTime = $data['open_time'];
             $closeTime = $data['close_time'];
 

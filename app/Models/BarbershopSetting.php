@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BarbershopSetting extends Model
 {
-    protected $fillable = ['open_time', 'close_time', 'closed_days'];
+    protected $fillable = ['setting_key', 'open_time', 'close_time', 'closed_days'];
 
     protected function casts(): array
     {
@@ -16,13 +16,23 @@ class BarbershopSetting extends Model
     public static function current(): self
     {
         return static::query()->firstOrCreate(
-            ['id' => 1],
+            ['setting_key' => 'main'],
             [
                 'open_time' => config('barbershop.open_time', '09:00'),
                 'close_time' => config('barbershop.close_time', '21:00'),
                 'closed_days' => [],
             ],
         );
+    }
+
+    public static function lockCurrent(): self
+    {
+        $settings = static::current();
+
+        return static::query()
+            ->whereKey($settings->getKey())
+            ->lockForUpdate()
+            ->firstOrFail();
     }
 
     public function openingTime(): string

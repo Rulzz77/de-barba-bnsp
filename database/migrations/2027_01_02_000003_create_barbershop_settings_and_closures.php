@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('barbershop_settings', function (Blueprint $table): void {
             $table->id();
+            $table->string('setting_key', 40)->unique();
             $table->time('open_time');
             $table->time('close_time');
             $table->json('closed_days')->nullable();

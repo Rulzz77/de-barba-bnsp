@@ -143,13 +143,14 @@ class BarberSchedulingTest extends TestCase
             'break_end' => '13:00',
         ])->assertRedirect(route('admin.shifts.index'));
 
-        $this->assertDatabaseHas('barber_schedules', [
-            'barber_id' => $barber->id,
-            'day_of_week' => $date->dayOfWeek,
-            'start_time' => '09:00:00',
-            'end_time' => '17:00:00',
-            'is_day_off' => 0,
-        ]);
+        $schedule = BarberSchedule::query()
+            ->where('barber_id', $barber->id)
+            ->where('day_of_week', $date->dayOfWeek)
+            ->firstOrFail();
+
+        $this->assertSame('09:00', substr($schedule->start_time, 0, 5));
+        $this->assertSame('17:00', substr($schedule->end_time, 0, 5));
+        $this->assertFalse($schedule->is_day_off);
 
         $this->post(route('admin.time-offs.store'), [
             'barber_id' => $barber->id,
