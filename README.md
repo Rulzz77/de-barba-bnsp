@@ -1,6 +1,6 @@
 # De Barba – BNSP Analisis Program
 
-Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari \`Rulzz77/barbershop-web\`; perubahan di sini tidak mengubah proyek utama.
+Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari `Rulzz77/barbershop-web`; perubahan di sini tidak mengubah proyek utama.
 
 ## Ruang lingkup aplikasi
 
@@ -24,9 +24,9 @@ Data layanan, barber, dan foto galeri sengaja tidak diisi otomatis. Admin memasu
 
 ## Menjalankan di Laragon
 
-1. Buat database MySQL bernama \`de_barba_bnsp\`.
-2. Salin \`.env.example\` menjadi \`.env\`.
-3. Atur koneksi MySQL pada \`.env\` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+1. Buat database MySQL bernama `de_barba_bnsp`.
+2. Salin `.env.example` menjadi `.env`.
+3. Atur koneksi MySQL pada `.env` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 4. Jalankan:
 
 ~~~bash
@@ -45,7 +45,7 @@ php artisan serve
 |---|---|---|
 | Admin | admin@debarba.test | password123 |
 
-Akun admin demo hanya dibuat pada environment \`local\` dan \`testing\`. Seeder tidak membuat pelanggan, layanan, barber, atau foto contoh. Di environment production, buat akun admin sendiri melalui Tinker.
+Akun admin demo hanya dibuat pada environment `local` dan `testing`. Seeder tidak membuat pelanggan, layanan, barber, atau foto contoh. Di environment production, buat akun admin sendiri melalui Tinker.
 
 ~~~bash
 php artisan tinker
@@ -61,7 +61,7 @@ php artisan tinker
 ]);
 ~~~
 
-Setelah itu, masuk ke panel admin untuk memasukkan data barber, layanan, dan foto galeri. Perintah \`php artisan storage:link\` diperlukan agar foto galeri dari storage dapat ditampilkan di situs.
+Setelah itu, masuk ke panel admin untuk memasukkan data barber, layanan, dan foto galeri. Perintah `php artisan storage:link` diperlukan agar foto galeri dari storage dapat ditampilkan di situs.
 
 ## Pengujian
 
@@ -79,14 +79,14 @@ Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan
 
 ## Peta dokumen
 
-- \`docs/01-analisis-kebutuhan.md\` – latar belakang, aktor, kebutuhan, dan batasan.
-- \`docs/02-perancangan-sistem.md\` – use case, class, activity, sequence, dan state diagram.
-- \`docs/03-desain-database.md\` – ERD, relasi, data dictionary, indeks, dan integritas.
-- \`database/sql/reporting_queries.sql\` – contoh JOIN, agregasi, dan laporan SQL.
-- \`docs/04-pemetaan-kompetensi-bnsp.md\` – pemetaan 10 unit kompetensi dan bukti.
-- \`docs/05-rencana-pengujian.md\` – matriks tes, debugging, profiling, dan skalabilitas.
-- \`docs/06-panduan-bukti-asesmen.md\` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
-- \`evidence/\` – tempat screenshot dan catatan hasil pelaksanaan.
+- `docs/01-analisis-kebutuhan.md` – latar belakang, aktor, kebutuhan, dan batasan.
+- `docs/02-perancangan-sistem.md` – use case, class, activity, sequence, dan state diagram.
+- `docs/03-desain-database.md` – ERD, relasi, data dictionary, indeks, dan integritas.
+- `database/sql/reporting_queries.sql` – contoh JOIN, agregasi, dan laporan SQL.
+- `docs/04-pemetaan-kompetensi-bnsp.md` – pemetaan 10 unit kompetensi dan bukti.
+- `docs/05-rencana-pengujian.md` – matriks tes, debugging, profiling, dan skalabilitas.
+- `docs/06-panduan-bukti-asesmen.md` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
+- `evidence/` – tempat screenshot dan catatan hasil pelaksanaan.
 
 ## Catatan asesmen
 
