@@ -51,7 +51,7 @@ class ShiftController extends Controller
         $day = (int) $data['day_of_week'];
         $isDayOff = $request->boolean('is_day_off');
 
-        if (!$isDayOff) {
+        if (! $isDayOff) {
             if ($data['end_time'] <= $data['start_time']) {
                 throw ValidationException::withMessages(['end_time' => 'Jam selesai harus setelah jam mulai.']);
             }
@@ -75,7 +75,7 @@ class ShiftController extends Controller
             $settings = BarbershopSetting::lockCurrent();
             $lockedBarber = Barber::query()->whereKey($barber->id)->lockForUpdate()->firstOrFail();
 
-            if (!$isDayOff && (
+            if (! $isDayOff && (
                 $data['start_time'] < $settings->openingTime()
                 || $data['end_time'] > $settings->closingTime()
             )) {
@@ -98,7 +98,7 @@ class ShiftController extends Controller
                 $outsideShift = $isDayOff
                     || $start->format('H:i') < $data['start_time']
                     || $end->format('H:i') > $data['end_time'];
-                $hitsBreak = !$isDayOff && filled($data['break_start']) && filled($data['break_end'])
+                $hitsBreak = ! $isDayOff && filled($data['break_start']) && filled($data['break_end'])
                     && $start->format('H:i') < $data['break_end']
                     && $end->format('H:i') > $data['break_start'];
 
@@ -164,7 +164,7 @@ class ShiftController extends Controller
                 $start = CarbonImmutable::parse($booking->schedule_at);
                 $end = $start->addMinutes((int) $booking->duration_minutes + $buffer);
 
-                if (!$data['start_time'] || !$data['end_time']) {
+                if (! $data['start_time'] || ! $data['end_time']) {
                     return 'booking_conflict';
                 }
 

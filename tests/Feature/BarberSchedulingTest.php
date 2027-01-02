@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Barber;
 use App\Models\BarberSchedule;
-use App\Models\BarberTimeOff;
 use App\Models\BarbershopSetting;
+use App\Models\BarberTimeOff;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Models\ShopClosure;

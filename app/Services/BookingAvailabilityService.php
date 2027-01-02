@@ -111,7 +111,7 @@ class BookingAvailabilityService
             ->get();
 
         foreach ($timeOffs as $timeOff) {
-            if (!$timeOff->start_time || !$timeOff->end_time) {
+            if (! $timeOff->start_time || ! $timeOff->end_time) {
                 return 'Barber tidak tersedia pada tanggal tersebut.';
             }
 

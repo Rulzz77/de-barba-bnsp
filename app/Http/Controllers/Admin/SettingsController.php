@@ -110,7 +110,7 @@ class SettingsController extends Controller
                 ->whereIn('status', ['pending', 'confirmed', 'in_progress'])
                 ->exists();
 
-            if (!$hasBookings) {
+            if (! $hasBookings) {
                 ShopClosure::query()->create($data);
             }
 

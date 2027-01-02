@@ -55,7 +55,7 @@ class BookingController extends Controller
         ]);
 
         $timezone = config('app.timezone');
-        $scheduleAt = CarbonImmutable::createFromFormat('!Y-m-d\\TH:i', $data['schedule_at'], $timezone);
+        $scheduleAt = CarbonImmutable::createFromFormat('! Y-m-d\\TH:i', $data['schedule_at'], $timezone);
         $minimumNotice = (int) config('barbershop.minimum_notice_minutes', 30);
 
         if ($scheduleAt->lt(now($timezone)->addMinutes($minimumNotice))) {
@@ -76,7 +76,7 @@ class BookingController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if (!$barber || !$barber->is_active) {
+            if (! $barber || ! $barber->is_active) {
                 throw ValidationException::withMessages([
                     'barber_id' => 'Barber tidak tersedia. Silakan pilih barber yang aktif.',
                 ]);
@@ -103,7 +103,7 @@ class BookingController extends Controller
                 throw ValidationException::withMessages(['schedule_at' => $scheduleIssue]);
             }
 
-            if (!$this->availability->isAvailable($barber->id, $scheduleAt, $duration)) {
+            if (! $this->availability->isAvailable($barber->id, $scheduleAt, $duration)) {
                 throw ValidationException::withMessages([
                     'schedule_at' => 'Jadwal barber sudah terisi. Silakan pilih waktu lain.',
                 ]);
@@ -156,7 +156,7 @@ class BookingController extends Controller
                 abort(404);
             }
 
-            if (!in_array($lockedBooking->status, ['pending', 'confirmed'], true)) {
+            if (! in_array($lockedBooking->status, ['pending', 'confirmed'], true)) {
                 return 'Booking ini tidak lagi dapat dibatalkan melalui akun pelanggan.';
             }
 

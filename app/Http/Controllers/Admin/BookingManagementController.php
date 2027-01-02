@@ -66,7 +66,7 @@ class BookingManagementController extends Controller
 
             $allowedStatuses = self::ALLOWED_TRANSITIONS[$lockedBooking->status] ?? [];
 
-            if (!in_array($data['status'], $allowedStatuses, true)) {
+            if (! in_array($data['status'], $allowedStatuses, true)) {
                 return false;
             }
 
@@ -76,7 +76,7 @@ class BookingManagementController extends Controller
             return true;
         }, 3);
 
-        if (!$updated) {
+        if (! $updated) {
             return back()->with('error', 'Perubahan status tidak diizinkan. Muat ulang daftar booking dan ikuti urutan proses.');
         }
 
