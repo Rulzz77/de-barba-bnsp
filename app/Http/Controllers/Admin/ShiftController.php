@@ -150,7 +150,7 @@ class ShiftController extends Controller
 
         BarbershopSetting::current();
         $result = DB::transaction(function () use ($data): string {
-            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            BarbershopSetting::lockCurrent();
             $barber = Barber::query()->whereKey((int) $data['barber_id'])->lockForUpdate()->firstOrFail();
 
             $bookings = $barber->bookings()
@@ -191,7 +191,7 @@ class ShiftController extends Controller
     {
         BarbershopSetting::current();
         DB::transaction(function () use ($timeOff): void {
-            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            BarbershopSetting::lockCurrent();
             Barber::query()->whereKey($timeOff->barber_id)->lockForUpdate()->firstOrFail();
             BarberTimeOff::query()->whereKey($timeOff->id)->lockForUpdate()->firstOrFail()->delete();
         }, 3);

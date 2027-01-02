@@ -102,7 +102,7 @@ class SettingsController extends Controller
 
         BarbershopSetting::current();
         $hasBookings = DB::transaction(function () use ($data): bool {
-            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            BarbershopSetting::lockCurrent();
 
             $hasBookings = Booking::query()
                 ->whereDate('schedule_at', $data['closed_date'])
@@ -128,7 +128,7 @@ class SettingsController extends Controller
     {
         BarbershopSetting::current();
         DB::transaction(function () use ($closure): void {
-            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            BarbershopSetting::lockCurrent();
             ShopClosure::query()->whereKey($closure->id)->lockForUpdate()->firstOrFail()->delete();
         }, 3);
 

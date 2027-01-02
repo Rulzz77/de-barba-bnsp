@@ -144,7 +144,7 @@ class BookingController extends Controller
         BarbershopSetting::current();
 
         $message = DB::transaction(function () use ($request, $booking): ?string {
-            BarbershopSetting::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+            BarbershopSetting::lockCurrent();
             Barber::query()->whereKey($booking->barber_id)->lockForUpdate()->firstOrFail();
 
             $lockedBooking = Booking::query()
