@@ -1,13 +1,13 @@
 # De Barba – BNSP Analisis Program
 
-Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari `Rulzz77/barbershop-web`; perubahan di sini tidak mengubah proyek utama.
+Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari \`Rulzz77/barbershop-web\`; perubahan di sini tidak mengubah proyek utama.
 
 ## Ruang lingkup aplikasi
 
 - Registrasi dan login dengan pembagian peran admin dan pelanggan.
 - CRUD layanan dan barber oleh admin.
 - Booking pelanggan dengan kalkulasi harga/durasi dari database.
-- Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, dan jeda persiapan.
+- Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, jeda persiapan, dan batas minimal waktu pemesanan.
 - Riwayat booking pribadi pelanggan dan pengelolaan status booking oleh admin.
 - Dashboard dan laporan pendapatan dari booking berstatus selesai.
 
@@ -23,9 +23,9 @@ Fitur AI, Midtrans, OTP, Google Login, QR check-in, loyalty, notifikasi, keluhan
 
 ## Menjalankan di Laragon
 
-1. Buat database MySQL bernama `de_barba_bnsp`.
-2. Salin `.env.example` menjadi `.env`.
-3. Atur koneksi MySQL pada `.env` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+1. Buat database MySQL bernama \`de_barba_bnsp\`.
+2. Salin \`.env.example\` menjadi \`.env\`.
+3. Atur koneksi MySQL pada \`.env\` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 4. Jalankan:
 
 ~~~bash
@@ -44,7 +44,7 @@ php artisan serve
 | Admin | admin@debarba.test | password123 |
 | Pelanggan | customer@debarba.test | password123 |
 
-Akun demo hanya untuk lingkungan lokal. Jangan gunakan password contoh untuk deployment publik.
+Akun demo hanya dibuat pada environment \`local\` dan \`testing\`. Seeder production tidak membuat akun demo tersebut. Untuk production, buat akun admin tersendiri menggunakan email dan kata sandi yang kuat. Jangan gunakan kredensial contoh.
 
 ## Pengujian
 
@@ -58,18 +58,18 @@ composer validate --no-check-publish --no-check-lock
 vendor/bin/pint --test
 ~~~
 
-Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi. Jalankan migrasi dan tes kembali menggunakan database lokal sebelum asesmen.\n\n**Catatan dependency sementara:** konfigurasi Composer saat ini memberi pengecualian terbatas untuk dua advisory Carbon yang memblokir versi stabil terbaru yang tersedia saat pengerjaan. Advisory tersebut tetap dapat dilihat pada audit; pengecualian harus dihapus setelah Carbon 3.17.0 atau versi perbaikan berikutnya tersedia, lalu jalankan `composer update nesbot/carbon` dan `composer audit`.
+Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan seluruh tes pada SQLite in-memory dan MySQL 8.4. Kedua job CI tetap tidak menggantikan uji manual di Laragon untuk memeriksa konfigurasi lokal, tampilan, dan bukti demonstrasi.
 
 ## Peta dokumen
 
-- `docs/01-analisis-kebutuhan.md` – latar belakang, aktor, kebutuhan, dan batasan.
-- `docs/02-perancangan-sistem.md` – use case, class, activity, sequence, dan state diagram.
-- `docs/03-desain-database.md` – ERD, relasi, data dictionary, indeks, dan integritas.
-- `database/sql/reporting_queries.sql` – contoh JOIN, agregasi, dan laporan SQL.
-- `docs/04-pemetaan-kompetensi-bnsp.md` – pemetaan 10 unit kompetensi dan bukti.
-- `docs/05-rencana-pengujian.md` – matriks tes, debugging, profiling, dan skalabilitas.
-- `docs/06-panduan-bukti-asesmen.md` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
-- `evidence/` – tempat screenshot dan catatan hasil pelaksanaan.
+- \`docs/01-analisis-kebutuhan.md\` – latar belakang, aktor, kebutuhan, dan batasan.
+- \`docs/02-perancangan-sistem.md\` – use case, class, activity, sequence, dan state diagram.
+- \`docs/03-desain-database.md\` – ERD, relasi, data dictionary, indeks, dan integritas.
+- \`database/sql/reporting_queries.sql\` – contoh JOIN, agregasi, dan laporan SQL.
+- \`docs/04-pemetaan-kompetensi-bnsp.md\` – pemetaan 10 unit kompetensi dan bukti.
+- \`docs/05-rencana-pengujian.md\` – matriks tes, debugging, profiling, dan skalabilitas.
+- \`docs/06-panduan-bukti-asesmen.md\` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
+- \`evidence/\` – tempat screenshot dan catatan hasil pelaksanaan.
 
 ## Catatan asesmen
 
