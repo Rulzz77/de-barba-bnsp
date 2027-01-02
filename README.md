@@ -1,6 +1,6 @@
 # De Barba – BNSP Analisis Program
 
-Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari \`Rulzz77/barbershop-web\`; perubahan di sini tidak mengubah proyek utama.
+Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen skema Analisis Program. Repository ini terpisah dari `Rulzz77/barbershop-web`; perubahan di sini tidak mengubah proyek utama.
 
 ## Ruang lingkup aplikasi
 
@@ -23,9 +23,9 @@ Fitur AI, Midtrans, OTP, Google Login, QR check-in, loyalty, notifikasi, keluhan
 
 ## Menjalankan di Laragon
 
-1. Buat database MySQL bernama \`de_barba_bnsp\`.
-2. Salin \`.env.example\` menjadi \`.env\`.
-3. Atur koneksi MySQL pada \`.env\` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+1. Buat database MySQL bernama `de_barba_bnsp`.
+2. Salin `.env.example` menjadi `.env`.
+3. Atur koneksi MySQL pada `.env` (DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 4. Jalankan:
 
 ~~~bash
@@ -44,7 +44,25 @@ php artisan serve
 | Admin | admin@debarba.test | password123 |
 | Pelanggan | customer@debarba.test | password123 |
 
-Akun demo hanya dibuat pada environment \`local\` dan \`testing\`. Seeder production tidak membuat akun demo tersebut. Untuk production, buat akun admin tersendiri menggunakan email dan kata sandi yang kuat. Jangan gunakan kredensial contoh.
+Akun demo hanya dibuat pada environment `local` dan `testing`. Seeder production tidak membuat akun atau katalog contoh.
+
+Untuk menyiapkan akun admin production, buat akun tersendiri dengan email dan kata sandi yang kuat melalui Tinker:
+
+~~~bash
+php artisan tinker
+~~~
+
+~~~php
+\App\Models\User::create([
+    'name' => 'Administrator',
+    'email' => 'admin@domain-anda.com',
+    'phone' => '08xxxxxxxxxx',
+    'password' => \Illuminate\Support\Facades\Hash::make('GANTI-DENGAN-KATA-SANDI-KUAT'),
+    'role' => 'admin',
+]);
+~~~
+
+Setelah itu, masuk ke panel admin untuk memasukkan data barber dan layanan yang sebenarnya. Jangan gunakan kredensial demo di production.
 
 ## Pengujian
 
@@ -62,14 +80,14 @@ Workflow GitHub Actions memasang PHP 8.3, memvalidasi Composer, lalu menjalankan
 
 ## Peta dokumen
 
-- \`docs/01-analisis-kebutuhan.md\` – latar belakang, aktor, kebutuhan, dan batasan.
-- \`docs/02-perancangan-sistem.md\` – use case, class, activity, sequence, dan state diagram.
-- \`docs/03-desain-database.md\` – ERD, relasi, data dictionary, indeks, dan integritas.
-- \`database/sql/reporting_queries.sql\` – contoh JOIN, agregasi, dan laporan SQL.
-- \`docs/04-pemetaan-kompetensi-bnsp.md\` – pemetaan 10 unit kompetensi dan bukti.
-- \`docs/05-rencana-pengujian.md\` – matriks tes, debugging, profiling, dan skalabilitas.
-- \`docs/06-panduan-bukti-asesmen.md\` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
-- \`evidence/\` – tempat screenshot dan catatan hasil pelaksanaan.
+- `docs/01-analisis-kebutuhan.md` – latar belakang, aktor, kebutuhan, dan batasan.
+- `docs/02-perancangan-sistem.md` – use case, class, activity, sequence, dan state diagram.
+- `docs/03-desain-database.md` – ERD, relasi, data dictionary, indeks, dan integritas.
+- `database/sql/reporting_queries.sql` – contoh JOIN, agregasi, dan laporan SQL.
+- `docs/04-pemetaan-kompetensi-bnsp.md` – pemetaan 10 unit kompetensi dan bukti.
+- `docs/05-rencana-pengujian.md` – matriks tes, debugging, profiling, dan skalabilitas.
+- `docs/06-panduan-bukti-asesmen.md` – cara mengumpulkan bukti nyata tanpa mengarang hasil.
+- `evidence/` – tempat screenshot dan catatan hasil pelaksanaan.
 
 ## Catatan asesmen
 
