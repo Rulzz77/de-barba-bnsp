@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Barber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class BarberController extends Controller
@@ -23,6 +24,7 @@ class BarberController extends Controller
     public function store(Request $request): RedirectResponse
     {
         Barber::create($this->validated($request));
+
         return redirect()->route('admin.barbers.index')->with('success', 'Barber berhasil ditambahkan.');
     }
 
@@ -34,15 +36,31 @@ class BarberController extends Controller
     public function update(Request $request, Barber $barber): RedirectResponse
     {
         $barber->update($this->validated($request));
+
         return redirect()->route('admin.barbers.index')->with('success', 'Data barber berhasil diperbarui.');
     }
 
     public function destroy(Barber $barber): RedirectResponse
     {
-        if ($barber->bookings()->exists()) {
+        $deleted = DB::transaction(function () use ($barber): bool {
+            $lockedBarber = Barber::query()
+                ->whereKey($barber->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedBarber->bookings()->exists()) {
+                return false;
+            }
+
+            $lockedBarber->delete();
+
+            return true;
+        }, 3);
+
+        if (!$deleted) {
             return back()->with('error', 'Barber memiliki riwayat booking. Nonaktifkan barber agar riwayat tetap aman.');
         }
-        $barber->delete();
+
         return back()->with('success', 'Barber berhasil dihapus.');
     }
 
@@ -52,7 +70,9 @@ class BarberController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'phone' => ['nullable', 'string', 'max:25'],
         ]);
+
         $data['is_active'] = $request->boolean('is_active');
+
         return $data;
     }
 }
