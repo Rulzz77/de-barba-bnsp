@@ -36,12 +36,11 @@ jobs:
       - name: Check code style for changed PHP files
         shell: bash
         run: |
-          base="origin/$GITHUB_BASE_REF"
-          changed_files="$(git diff --name-only "$base"...HEAD -- '*.php')"
-          if [[ -n "$changed_files" ]]; then
-            printf '%s\\n' "$changed_files" | xargs -r vendor/bin/pint --test
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            base="origin/$GITHUB_BASE_REF"
+            git diff --name-only "$base"...HEAD -- '*.php' | xargs -r vendor/bin/pint --test
           else
-            echo "No changed PHP files to check."
+            git diff --name-only HEAD^ HEAD -- '*.php' | xargs -r vendor/bin/pint --test
           fi
 
       - name: Run automated tests
