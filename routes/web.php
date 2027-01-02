@@ -3,14 +3,17 @@
 use App\Http\Controllers\Admin\BarberController;
 use App\Http\Controllers\Admin\BookingManagementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -30,6 +33,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('services', ServiceController::class)->except(['show']);
     Route::resource('barbers', BarberController::class)->except(['show']);
+    Route::resource('galleries', AdminGalleryController::class)->except(['show']);
     Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}/status', [BookingManagementController::class, 'updateStatus'])->name('bookings.status');
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');

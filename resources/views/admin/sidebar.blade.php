@@ -18,6 +18,7 @@
     <ul class="nav-list">
         <li><a href="{{ route('admin.services.index') }}" class="nav-link {{ request()->routeIs('admin.services.*') ? 'active' : '' }}"><i class="bi bi-scissors"></i><span>Daftar layanan</span></a></li>
         <li><a href="{{ route('admin.barbers.index') }}" class="nav-link {{ request()->routeIs('admin.barbers.*') ? 'active' : '' }}"><i class="bi bi-person-badge"></i><span>Data barber</span></a></li>
+        <li><a href="{{ route('admin.galleries.index') }}" class="nav-link {{ request()->routeIs('admin.galleries.*') ? 'active' : '' }}"><i class="bi bi-images"></i><span>Galeri</span></a></li>
     </ul>
 
     <div class="menu-divider">ANALISIS</div>
@@ -27,6 +28,6 @@
 
     <div class="sidebar-bottom">
         <a href="{{ route('home') }}"><i class="bi bi-arrow-left"></i><span>Kembali ke situs</span></a>
-        <div class="sidebar-note">Kelola reservasi, layanan, barber, dan laporan De Barba dari satu tempat.</div>
+        <div class="sidebar-note">Kelola reservasi, layanan, barber, galeri, dan laporan De Barba dari satu tempat.</div>
     </div>
 </div>

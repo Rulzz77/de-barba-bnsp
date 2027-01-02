@@ -10,8 +10,9 @@ Versi proyek De Barba yang berdiri sendiri untuk latihan dan persiapan asesmen s
 - Validasi jam operasional, status aktif barber/layanan, bentrokan jadwal, jeda persiapan, dan batas minimal waktu pemesanan.
 - Riwayat booking pribadi pelanggan dan pengelolaan status booking oleh admin.
 - Dashboard dan laporan pendapatan dari booking berstatus selesai.
+- Galeri foto yang dapat diisi dan dikelola admin.
 
-Fitur AI, Midtrans, OTP, Google Login, QR check-in, loyalty, notifikasi, keluhan, dan galeri tidak termasuk ruang lingkup versi asesmen ini.
+Data layanan, barber, dan foto galeri sengaja tidak diisi otomatis. Admin memasukkan data milik De Barba sendiri melalui panel admin.
 
 ## Teknologi
 
@@ -32,6 +33,7 @@ Fitur AI, Midtrans, OTP, Google Login, QR check-in, loyalty, notifikasi, keluhan
 composer install
 php artisan key:generate
 php artisan migrate --seed
+php artisan storage:link
 php artisan serve
 ~~~
 
@@ -42,11 +44,8 @@ php artisan serve
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@debarba.test | password123 |
-| Pelanggan | customer@debarba.test | password123 |
 
-Akun demo hanya dibuat pada environment `local` dan `testing`. Seeder production tidak membuat akun atau katalog contoh.
-
-Untuk menyiapkan akun admin production, buat akun tersendiri dengan email dan kata sandi yang kuat melalui Tinker:
+Akun admin demo hanya dibuat pada environment `local` dan `testing`. Seeder tidak membuat pelanggan, layanan, barber, atau foto contoh. Di environment production, buat akun admin sendiri melalui Tinker.
 
 ~~~bash
 php artisan tinker
@@ -62,7 +61,7 @@ php artisan tinker
 ]);
 ~~~
 
-Setelah itu, masuk ke panel admin untuk memasukkan data barber dan layanan yang sebenarnya. Jangan gunakan kredensial demo di production.
+Setelah itu, masuk ke panel admin untuk memasukkan data barber, layanan, dan foto galeri. Perintah `php artisan storage:link` diperlukan agar foto galeri dari storage dapat ditampilkan di situs.
 
 ## Pengujian
 
