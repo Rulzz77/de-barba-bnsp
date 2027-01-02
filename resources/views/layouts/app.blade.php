@@ -12,7 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/de-barba-bnsp.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-simple-r3" rel="stylesheet">
+    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-gallery-r4" rel="stylesheet">
     @stack('styles')
 </head>
 <body>
@@ -28,6 +28,7 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <div class="navbar-nav nav-main ms-auto align-items-lg-center">
                 <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a>
+                <a class="nav-link {{ request()->routeIs('gallery.*') ? 'active' : '' }}" href="{{ route('gallery.index') }}">Galeri</a>
                 @auth
                     @if(auth()->user()->isAdmin())
                         <a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard admin</a>
