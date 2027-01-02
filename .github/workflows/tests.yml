@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -26,10 +28,21 @@ jobs:
           coverage: none
 
       - name: Validate Composer configuration
-        run: composer validate --no-check-publish --no-check-lock
+        run: composer validate --no-check-publish
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Check code style for changed PHP files
+        shell: bash
+        run: |
+          base="origin/$GITHUB_BASE_REF"
+          changed_files="$(git diff --name-only "$base"...HEAD -- '*.php')"
+          if [[ -n "$changed_files" ]]; then
+            printf '%s\\n' "$changed_files" | xargs -r vendor/bin/pint --test
+          else
+            echo "No changed PHP files to check."
+          fi
 
       - name: Run automated tests
         run: php artisan test
@@ -70,7 +83,7 @@ jobs:
           coverage: none
 
       - name: Validate Composer configuration
-        run: composer validate --no-check-publish --no-check-lock
+        run: composer validate --no-check-publish
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
