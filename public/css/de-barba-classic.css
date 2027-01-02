@@ -283,3 +283,21 @@ a:hover { color: var(--db-mocha); }
     .surface-pad { padding: 17px; }
     .table { min-width: 620px; }
 }
+
+
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gallery-card { display: block; overflow: hidden; width: 100%; padding: 0; border: 1px solid var(--db-border); border-radius: 13px; color: var(--db-text); background: var(--db-surface); text-align: left; }
+.gallery-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--db-surface-soft); }
+.gallery-card span { display: block; padding: 13px 15px; font-size: 12px; font-weight: 700; }
+.gallery-card:hover { border-color: var(--db-mocha); box-shadow: var(--db-shadow); }
+.gallery-admin-card { overflow: hidden; border: 1px solid var(--db-border); border-radius: 12px; background: var(--db-surface); }
+.gallery-admin-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--db-surface-soft); }
+.gallery-admin-card-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; }
+.gallery-admin-card-title { overflow: hidden; color: var(--db-text); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-preview { display: block; width: min(100%, 420px); max-height: 320px; margin-top: 12px; border: 1px solid var(--db-border); border-radius: 10px; object-fit: contain; background: var(--db-surface-soft); }
+.gallery-modal-image { display: block; max-width: 100%; max-height: 78vh; margin: auto; object-fit: contain; }
+.gallery-modal .modal-content { overflow: hidden; border: 1px solid var(--db-border); border-radius: 14px; background: var(--db-surface); }
+.gallery-modal .modal-header { border-bottom-color: var(--db-border); }
+@media (max-width: 767.98px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
