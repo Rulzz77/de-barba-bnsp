@@ -12,10 +12,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/de-barba-bnsp.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-gallery-r4" rel="stylesheet">
+    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-operations-r6" rel="stylesheet">
     @stack('styles')
 </head>
 <body>
+@php($shopSettings = \App\Models\BarbershopSetting::current())
 <nav class="navbar navbar-expand-lg app-navbar" aria-label="Navigasi utama">
     <div class="container navbar-inner">
         <a class="brand-lockup" href="{{ route('home') }}" aria-label="De Barba — Beranda">
@@ -76,7 +77,7 @@
         </div>
         <div class="footer-details">
             <strong>Jam layanan</strong>
-            <span>{{ str_replace(':', '.', config('barbershop.open_time', '09:00')) }}–{{ str_replace(':', '.', config('barbershop.close_time', '21:00')) }} WIB</span>
+            <span>{{ str_replace(':', '.', $shopSettings->openingTime()) }}–{{ str_replace(':', '.', $shopSettings->closingTime()) }} WIB</span>
         </div>
         <div class="footer-bottom">
             <span>© {{ date('Y') }} De Barba Barbershop.</span>

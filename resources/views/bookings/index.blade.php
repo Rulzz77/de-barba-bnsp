@@ -12,7 +12,7 @@
         <div class="table-shell">
             <div class="table-responsive">
                 <table class="table">
-                    <thead><tr><th>Kode Booking</th><th>Jadwal</th><th>Barber</th><th>Layanan</th><th>Total</th><th>Status</th></tr></thead>
+                    <thead><tr><th>Kode Booking</th><th>Jadwal</th><th>Barber</th><th>Layanan</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
                     <tbody>
                     @foreach($bookings as $booking)
                         @php($statusMeta = ['pending' => ['Menunggu', 'status-warning'], 'confirmed' => ['Dikonfirmasi', 'status-info'], 'in_progress' => ['Sedang berlangsung', 'status-live'], 'completed' => ['Selesai', 'status-success'], 'cancelled' => ['Dibatalkan', 'status-muted']])
@@ -23,6 +23,16 @@
                             <td>{{ $booking->services->pluck('name')->join(', ') }}</td>
                             <td class="text-gold fw-bold">Rp{{ number_format($booking->total_price, 0, ',', '.') }}</td>
                             <td><span class="status-pill {{ $statusMeta[$booking->status][1] ?? 'status-muted' }}">{{ $statusMeta[$booking->status][0] ?? ucfirst($booking->status) }}</span></td>
+                            <td>
+                                @if(in_array($booking->status, ['pending', 'confirmed'], true) && $booking->schedule_at->greaterThan(now()->addMinutes((int) config('barbershop.booking_cancellation_cutoff_minutes', 60))))
+                                    <form method="POST" action="{{ route('bookings.cancel', $booking) }}" onsubmit="return confirm('Batalkan reservasi {{ $booking->booking_code }}?')">
+                                        @csrf @method('PATCH')
+                                        <button class="btn btn-sm btn-danger-soft" type="submit">Batalkan</button>
+                                    </form>
+                                @else
+                                    <span class="muted small">—</span>
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                     </tbody>

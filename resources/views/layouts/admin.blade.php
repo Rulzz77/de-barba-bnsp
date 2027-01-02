@@ -11,7 +11,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/de-barba-bnsp.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-gallery-r4" rel="stylesheet">
+    <link href="{{ asset('css/de-barba-classic.css') }}?v=20270102-operations-r6" rel="stylesheet">
     @stack('styles')
 </head>
 <body class="admin-body">
@@ -33,7 +33,10 @@
                     'services' => 'Daftar Layanan',
                     'barbers' => 'Data Barber',
                     'galleries' => 'Galeri',
-                    'reports' => 'Laporan Pendapatan'
+                    'reports' => 'Laporan Pendapatan',
+                    'shifts' => 'Jadwal Barber',
+                    'time-offs' => 'Jadwal Barber',
+                    'settings' => 'Pengaturan Usaha'
                 ][request()->segment(2) ?? 'dashboard'] ?? ucfirst(request()->segment(2) ?? 'Dashboard') }}</strong></div>
             </div>
             <div class="top-navbar-right">
@@ -82,7 +85,6 @@
         button.setAttribute('aria-expanded', 'true');
         if (backdrop) backdrop.setAttribute('aria-hidden', 'false');
     };
-
     button.addEventListener('click', () => body.classList.contains('sidebar-open') ? closeSidebar() : openSidebar());
     backdrop?.addEventListener('click', closeSidebar);
     sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
