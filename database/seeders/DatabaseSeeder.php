@@ -11,19 +11,21 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Demo accounts use a public example password. Never create them outside
-        // local/testing, even when the full seeder is run during deployment.
-        if (app()->environment(['local', 'testing'])) {
-            User::firstOrCreate(
-                ['email' => 'admin@debarba.test'],
-                ['name' => 'Admin De Barba', 'phone' => '080000000000', 'password' => 'password123', 'role' => 'admin'],
-            );
-
-            User::firstOrCreate(
-                ['email' => 'customer@debarba.test'],
-                ['name' => 'Pelanggan Demo', 'phone' => '081234567890', 'password' => 'password123', 'role' => 'customer'],
-            );
+        // All sample accounts and catalog data are limited to development/test.
+        // Running the seeder in production must not create fictional users or staff.
+        if (!app()->environment(['local', 'testing'])) {
+            return;
         }
+
+        User::firstOrCreate(
+            ['email' => 'admin@debarba.test'],
+            ['name' => 'Admin De Barba', 'phone' => '080000000000', 'password' => 'password123', 'role' => 'admin'],
+        );
+
+        User::firstOrCreate(
+            ['email' => 'customer@debarba.test'],
+            ['name' => 'Pelanggan Demo', 'phone' => '081234567890', 'password' => 'password123', 'role' => 'customer'],
+        );
 
         foreach ([
             ['name' => 'Classic Haircut', 'description' => 'Potongan rambut klasik dan rapi.', 'price' => 35000, 'duration_minutes' => 30],
